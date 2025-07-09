@@ -47,7 +47,7 @@ const Hero = () => {
       <div className="absolute inset-0 z-20"></div>
 
       <div className="relative z-30 flex flex-col items-center justify-center h-full text-center px-6">
-        <h1 className="text-4xl md:text-6xl font-forum text-[var(--gold-crayola)] mb-4 drop-shadow-lg">
+        <h1 className="text-4xl md:text-6xl font-forum text-[var(--gold-crayola)] mb-5 drop-shadow-lg">
           Experience Premium Service
         </h1>
         <p className="text-gray-300 text-sm md:text-lg max-w-xl mb-8">
