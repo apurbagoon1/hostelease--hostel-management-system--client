@@ -8,7 +8,7 @@ const Footer = () => {
 
                 {/* About */}
                 <div>
-                    <h3 className="text-[var(--gold-crayola)] font-forum text-2xl mb-4">HostelEase</h3>
+                    <h3 className="text-[var(--gold-crayola)] tracking-wide text-2xl mb-4">HostelEase</h3>
                     <p className="text-sm leading-relaxed mb-4">
                         Experience comfortable living with exquisite meals and exceptional service. Your second home awaits.
                     </p>
@@ -25,7 +25,7 @@ const Footer = () => {
                     <ul className="space-y-4 text-sm">
                         <li className="flex items-center space-x-3">
                             <FaPhoneAlt className="text-[var(--gold-crayola)]" />
-                            <span>+88 123 456 789</span>
+                            <span>+880 123 456 789</span>
                         </li>
                         <li className="flex items-center space-x-3">
                             <FaEnvelope className="text-[var(--gold-crayola)]" />

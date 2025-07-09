@@ -26,7 +26,7 @@ const Navbar = () => {
     return (
         <>
             {/* Top Bar */}
-            <div className="hidden lg:flex justify-between items-center text-sm text-[var(--quick-silver)] px-16 py-2 bg-transparent border-b border-[#e4c59050]">
+            <div className="fixed top-0 left-0 w-full z-50 transition-all duration-300 hidden lg:flex justify-between items-center text-sm text-[var(--quick-silver)] px-16 py-2 bg-transparent border-b border-[#e4c59050]">
                 <div className="flex items-center space-x-6">
                     <span className="flex items-center space-x-1">
                         <FaMapMarkerAlt />
@@ -41,7 +41,7 @@ const Navbar = () => {
                 <div className="flex items-center space-x-6">
                     <span className="flex items-center space-x-1">
                         <FaPhoneAlt />
-                        <span>+88 123 456 789</span>
+                        <span>+880 123 456 789</span>
                     </span>
                     <div className="h-3 w-px bg-[#e4c59080]"></div>
                     <span className="flex items-center space-x-1">
@@ -52,10 +52,10 @@ const Navbar = () => {
             </div>
 
             <header
-                className={`fixed top-0 left-0 right-0 w-full z-50 max-w-7xl mx-auto transition-all duration-300 
-          ${scrolled ? "bg-[var(--eerie-black-4)] py-4 shadow-lg" : "bg-transparent py-4 lg:py-12"}`}
+                className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 
+          ${scrolled ? "backdrop-blur-2xl py-4 shadow-lg" : "bg-transparent py-4 lg:py-12"}`}
             >
-                <div className="container mx-auto flex justify-between items-center px-6">
+                <div className="container max-w-7xl mx-auto flex justify-between items-center px-6">
                     {/* Logo */}
                     <Link to="/" onClick={() => setNavOpen(false)}>
                         <div className="flex items-center space-x-3">
