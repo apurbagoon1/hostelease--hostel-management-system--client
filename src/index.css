@@ -1,2 +1,45 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  /* COLORS */
+  --gold-crayola: #e4c590;
+  --quick-silver: #a6a6a6;
+  --davys-grey: #595754;
+  --smoky-black-1: #0e0d0b;
+  --smoky-black-2: #0e0d0c;
+  --smoky-black-3: #121111;
+  --eerie-black-1: #161718;
+  --eerie-black-2: hsla(210, 4%, 11%, 1);
+  --eerie-black-3: hsla(180, 2%, 8%, 1);
+  --eerie-black-4: hsla(0, 0%, 13%, 1);
+  --white-alpha-20: hsla(0, 0%, 100%, 0.2);
+  --white-alpha-10: hsla(0, 0%, 100%, 0.1);
+  --black-alpha-80: hsla(0, 0%, 0%, 0.8);
+
+}
+
+/* BASE STYLES */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Forum", serif;
+}
+
+.separator {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold-crayola);
+  transform: rotate(45deg);
+}
