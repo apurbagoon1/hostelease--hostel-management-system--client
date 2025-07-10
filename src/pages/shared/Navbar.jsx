@@ -87,9 +87,11 @@ const Navbar = () => {
                             <FaBell className="text-[var(--gold-crayola)] text-xl hover:scale-110 transition-transform" />
                             <span className="absolute -top-2 -right-2 bg-[var(--gold-crayola)] text-[var(--smoky-black-1)] rounded-full px-1 text-xs font-bold">3</span>
                         </div>
-                        <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-8 py-2 uppercase text-sm font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
-                            Join Us
-                        </button>
+                        <Link to='/login'>
+                            <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-8 py-2 uppercase text-sm font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
+                                Join Us
+                            </button>
+                        </Link>
                     </div>
 
                     {/* Mobile menu button */}
@@ -114,9 +116,11 @@ const Navbar = () => {
                     </div>
 
                     <div className="flex items-center justify-center space-x-6 mt-6">
-                        <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-6 py-2 uppercase text-xs font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
-                            Join Us
-                        </button>
+                        <Link to='/login'>
+                            <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-6 py-2 uppercase text-xs font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
+                                Join Us
+                            </button>
+                        </Link>
                     </div>
 
                     <ul className="mt-10 space-y-6 px-6">
@@ -144,7 +148,9 @@ const Navbar = () => {
                         <p className="text-[var(--quick-silver)] text-sm mt-2">Open: 8.00 am - 10.00 pm</p>
 
                     </div>
-                    <div className="separator mx-auto my-6"></div>
+
+                    <div className="flex justify-center gap-2 my-6"> <span className="separator"></span><span className="separator"></span><span className="separator"></span></div>
+
                     <div className="text-center">
                         <h3 className="text-xl tracking-wide font-bold text-[var(--gold-crayola)]">Book a Seat</h3>
                         <p className="text-[var(--quick-silver)] mt-3 hover:underline">+880 123 456 789</p>

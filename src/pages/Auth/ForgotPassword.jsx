@@ -26,7 +26,7 @@ const ForgotPassword = () => {
 
       <button
         type="submit"
-        className="w-full bg-[var(--gold-crayola)] text-[var(--smoky-black-1)] py-2 rounded uppercase font-semibold hover:brightness-110 transition"
+        className="w-full border border-[var(--gold-crayola)] bg-[var(--gold-crayola)] text-[var(--smoky-black-1)] py-2 rounded uppercase font-semibold tracking-wide hover:bg-base-100 hover:text-[var(--gold-crayola)] transition cursor-pointer"
       >
         Send
       </button>
