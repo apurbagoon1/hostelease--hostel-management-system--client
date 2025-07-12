@@ -9,7 +9,7 @@ const RootLayout = () => {
             <header>
                 <Navbar></Navbar>
             </header>
-            <main>
+            <main className='bg-base-300'>
                 <Outlet></Outlet>
             </main>
             <footer>

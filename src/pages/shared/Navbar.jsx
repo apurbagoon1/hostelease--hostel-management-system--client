@@ -69,7 +69,7 @@ const Navbar = () => {
 
             <header
                 className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 
-          ${scrolled ? "backdrop-blur-2xl py-4 shadow-lg" : "bg-transparent py-4 lg:py-12"}`}
+          ${scrolled ? "backdrop-blur-2xl bg-gray-500/50 py-4 shadow-lg" : "bg-transparent py-4 lg:py-12"}`}
             >
                 <div className="container max-w-7xl mx-auto flex justify-between items-center px-6">
                     {/* Logo */}
