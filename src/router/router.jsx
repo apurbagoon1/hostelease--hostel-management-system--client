@@ -7,6 +7,10 @@ import Register from "../pages/Auth/Register";
 import ForgotPassword from "../pages/Auth/ForgotPassword";
 import PrivateRoute from "../routes/PrivateRoute";
 import Checkout from "../pages/Checkout/Checkout";
+import AdminRoute from "../routes/AdminRoute";
+import AdminLayout from "../layouts/AdminLayout";
+import ManageUsers from "../pages/Admin/ManageUsers";
+import AdminProfile from "../pages/Admin/AdminProfile";
 
 export const router = createBrowserRouter([
     {
@@ -19,7 +23,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "checkout/:packageName",
-                element:<PrivateRoute><Checkout></Checkout></PrivateRoute>
+                element: <PrivateRoute><Checkout></Checkout></PrivateRoute>
             }
         ]
     },
@@ -41,4 +45,18 @@ export const router = createBrowserRouter([
             },
         ],
     },
+    {
+        path: "/admin",
+        element: <AdminRoute><AdminLayout></AdminLayout></AdminRoute>,
+        children: [
+            {
+                index: true,
+                Component: AdminProfile,
+            },
+            {
+                path: "manage-users",
+                Component: ManageUsers,
+            }
+        ]
+    }
 ]);

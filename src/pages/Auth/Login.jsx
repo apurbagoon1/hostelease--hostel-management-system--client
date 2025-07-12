@@ -4,13 +4,14 @@ import { Link, useNavigate, useLocation } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const Login = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const { signIn } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const from = location.state?.from?.pathname || "/"; 
+  const from = location.state?.from?.pathname || "/";
   const [loginError, setLoginError] = useState("");
 
   const onSubmit = (data) => {
@@ -22,10 +23,27 @@ const Login = () => {
           icon: 'success',
           title: 'Login Successful!',
           text: 'Welcome back to HostelEase',
-          timer: 2000,
+          timer: 1500,
           showConfirmButton: false
         });
-        setTimeout(() => navigate(from, { replace: true }), 2100);
+
+        // check if admin
+        axios.get(`http://localhost:5000/users/${data.email}`)
+          .then(res => {
+            const isAdmin = res.data?.role === "admin";
+            setTimeout(() => {
+              if (isAdmin) {
+                navigate("/admin", { replace: true });
+              } else {
+                navigate(from, { replace: true });
+              }
+            }, 1600);
+          })
+          .catch(err => {
+            console.error("Error fetching user role:", err);
+            // fallback
+            setTimeout(() => navigate(from, { replace: true }), 1600);
+          });
       })
       .catch(error => {
         console.error(error);

@@ -1,23 +1,24 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
 import { updateProfile } from "firebase/auth";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const Register = () => {
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
   const { createUser } = useAuth();
 
+  const location = useLocation();
   const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/";
 
-  const onSubmit = (data) => {
-    console.log("Register data:", data);
+const onSubmit = (data) => {
     createUser(data.email, data.password)
       .then((result) => {
         const loggedUser = result.user;
-        console.log("Registered user:", loggedUser);
 
         return updateProfile(loggedUser, {
           displayName: data.name,
@@ -29,7 +30,8 @@ const Register = () => {
           name: data.name,
           email: data.email,
           photoURL: data.photoUrl,
-          badge: "Bronze"
+          badge: "Bronze",
+          role: "user"
         };
 
         return fetch('http://localhost:5000/users', {
@@ -40,6 +42,10 @@ const Register = () => {
       })
       .then(res => res.json())
       .then(() => {
+        // NOW fetch the user from DB to check their role
+        return axios.get(`http://localhost:5000/users/${data.email}`)
+      })
+      .then(res => {
         Swal.fire({
           icon: 'success',
           title: 'Registration Successful!',
@@ -47,7 +53,15 @@ const Register = () => {
           timer: 2000,
           showConfirmButton: false
         });
-        setTimeout(() => navigate('/'), 2100);
+
+        // decide where to navigate based on role
+        setTimeout(() => {
+          if (res.data?.role === 'admin') {
+            navigate("/admin", { replace: true });
+          } else {
+            navigate(from, { replace: true });
+          }
+        }, 2100);
       })
       .catch((error) => {
         console.error("Error:", error);
@@ -57,7 +71,7 @@ const Register = () => {
           text: error.message
         });
       });
-  };
+};
 
   return (
     <div>
