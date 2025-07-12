@@ -1,19 +1,35 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
     FaMapMarkerAlt, FaClock, FaPhoneAlt, FaEnvelope,
     FaBars, FaTimes, FaBell
 } from "react-icons/fa";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import logo from "../../assets/logo.png";
+import useAuth from "../../hooks/useAuth";
 
 const Navbar = () => {
+    const { user, logOut } = useAuth();
+    const navigate = useNavigate();
     const [navOpen, setNavOpen] = useState(false);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const dropdownRef = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
         window.addEventListener("scroll", handleScroll);
+
         return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setDropdownOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
     const links = [
@@ -73,8 +89,7 @@ const Navbar = () => {
                                 className={({ isActive }) =>
                                     `relative p-2 uppercase text-sm tracking-widest transition hover:text-[var(--gold-crayola)]
                   ${isActive ? 'text-[var(--gold-crayola)] after:content-[""] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[var(--gold-crayola)]'
-                                        : 'text-white'
-                                    }`
+                                        : 'text-white'}`
                                 }
                             >
                                 {link.name}
@@ -87,11 +102,49 @@ const Navbar = () => {
                             <FaBell className="text-[var(--gold-crayola)] text-xl hover:scale-110 transition-transform" />
                             <span className="absolute -top-2 -right-2 bg-[var(--gold-crayola)] text-[var(--smoky-black-1)] rounded-full px-1 text-xs font-bold">3</span>
                         </div>
-                        <Link to='/login'>
-                            <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-8 py-2 uppercase text-sm font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
-                                Join Us
-                            </button>
-                        </Link>
+
+                        {user ? (
+                            <div className="relative" ref={dropdownRef}>
+                                <img
+                                    src={user.photoURL || "https://i.ibb.co/sqD4KfK/avatar.png"}
+                                    alt="Profile"
+                                    className="w-12 h-12 rounded-full ring ring-[var(--gold-crayola)] cursor-pointer"
+                                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                                />
+                                <div
+                                    className={`absolute right-0 mt-2 w-40 text-right backdrop-blur-xs border border-[var(--gold-crayola)] shadow-lg z-50 transition-all duration-300 transform origin-top ${dropdownOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
+                                        }`}
+                                >
+                                    <div className="px-4 py-2 text-[var(--gold-crayola)] font-semibold border-b border-[var(--gold-crayola)]">
+                                        {user.displayName || "Username"}
+                                    </div>
+                                    <Link
+                                        to="/dashboard"
+                                        className="block px-4 py-2 text-sm text-white border-b border-[#e4c59050] hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition"
+                                        onClick={() => setDropdownOpen(false)}
+                                    >
+                                        Dashboard
+                                    </Link>
+                                    <button
+                                        onClick={() => {
+                                            logOut().then(() => {
+                                                setDropdownOpen(false);
+                                                navigate("/");
+                                            });
+                                        }}
+                                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer flex justify-end"
+                                    >
+                                        Logout
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <Link to='/login'>
+                                <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-8 py-2 uppercase text-sm font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
+                                    Join Us
+                                </button>
+                            </Link>
+                        )}
                     </div>
 
                     {/* Mobile menu button */}
@@ -102,7 +155,7 @@ const Navbar = () => {
 
                 {/* Mobile Sidebar */}
                 <div className={`fixed top-0 left-0 h-full w-72 bg-[var(--smoky-black-1)] z-50 transform transition-transform duration-500 
-            ${navOpen ? "translate-x-0" : "-translate-x-full"}`}>
+          ${navOpen ? "translate-x-0" : "-translate-x-full"}`}>
                     <div className="flex justify-between items-center p-6">
                         <Link to="/" onClick={() => setNavOpen(false)}>
                             <div className="flex items-center space-x-2">
@@ -115,13 +168,42 @@ const Navbar = () => {
                         </button>
                     </div>
 
-                    <div className="flex items-center justify-center space-x-6 mt-6">
-                        <Link to='/login'>
-                            <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-6 py-2 uppercase text-xs font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
-                                Join Us
+                    {user ? (
+                        <div className="flex flex-col items-center space-y-1 mt-4">
+                            <img
+                                src={user.photoURL || "https://i.ibb.co/sqD4KfK/avatar.png"}
+                                alt="Profile"
+                                className="w-18 h-18 rounded-full border-2 border-[var(--gold-crayola)] mb-2"
+                            />
+                            <h3 className="text-[var(--gold-crayola)] font-semibold text-lg tracking-wide">{user.displayName || "Username"}</h3>
+                            <Link
+                                to="/dashboard"
+                                className="text-sm text-white font-medium hover:text-[var(--gold-crayola)] hover:underline mb-2"
+                                onClick={() => setNavOpen(false)}
+                            >
+                                Go to Dashboard
+                            </Link>
+                            <button
+                                onClick={() => {
+                                    logOut().then(() => {
+                                        setNavOpen(false);
+                                        navigate("/");
+                                    });
+                                }}
+                                className="px-3 py-1.5 text-xs font-medium border border-[var(--gold-crayola)] text-[var(--gold-crayola)] rounded hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer"
+                            >
+                                Logout
                             </button>
-                        </Link>
-                    </div>
+                        </div>
+                    ) : (
+                        <div className="flex justify-center mt-6">
+                            <Link to='/login'>
+                                <button className="border border-[var(--gold-crayola)] text-[var(--gold-crayola)] px-6 py-2 uppercase text-xs font-medium tracking-wider hover:bg-[var(--gold-crayola)] hover:text-[var(--smoky-black-1)] transition cursor-pointer">
+                                    Join Us
+                                </button>
+                            </Link>
+                        </div>
+                    )}
 
                     <ul className="mt-10 space-y-6 px-6">
                         {links.map(link => (
@@ -140,7 +222,7 @@ const Navbar = () => {
                         ))}
                     </ul>
 
-                    <div className="text-center mt-12 pt-6">
+                    <div className="text-center mt-10 pt-5">
                         <h3 className="uppercase text-lg tracking-wider font-bold text-[var(--gold-crayola)]">Visit Us</h3>
                         <p className="text-[var(--quick-silver)] text-sm mt-2">
                             University Rd, Campus City, BD 1212
@@ -157,7 +239,6 @@ const Navbar = () => {
                         <a href="mailto:info@hostelease.com" className="text-[var(--gold-crayola)] mt-1 inline-block hover:underline">
                             info@hostelease.com
                         </a>
-
                     </div>
                 </div>
 

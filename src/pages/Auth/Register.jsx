@@ -1,23 +1,62 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
+import { updateProfile } from "firebase/auth";
+import Swal from "sweetalert2";
 
 const Register = () => {
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
   const { createUser } = useAuth();
 
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
     console.log("Register data:", data);
     createUser(data.email, data.password)
-      .then(result => {
-        console.log(result.user)
+      .then((result) => {
+        const loggedUser = result.user;
+        console.log("Registered user:", loggedUser);
+
+        return updateProfile(loggedUser, {
+          displayName: data.name,
+          photoURL: data.photoUrl
+        });
       })
-      .catch(error => {
-        console.error(error);
+      .then(() => {
+        const newUser = {
+          name: data.name,
+          email: data.email,
+          photoURL: data.photoUrl,
+          badge: "Bronze"
+        };
+
+        return fetch('http://localhost:5000/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newUser)
+        });
       })
+      .then(res => res.json())
+      .then(() => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Registration Successful!',
+          text: 'Welcome to HostelEase',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate('/'), 2100);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops...',
+          text: error.message
+        });
+      });
   };
 
   return (

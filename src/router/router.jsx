@@ -5,6 +5,8 @@ import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 import ForgotPassword from "../pages/Auth/ForgotPassword";
+import PrivateRoute from "../routes/PrivateRoute";
+import Checkout from "../pages/Checkout/Checkout";
 
 export const router = createBrowserRouter([
     {
@@ -14,6 +16,10 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home
+            },
+            {
+                path: "checkout/:packageName",
+                element:<PrivateRoute><Checkout></Checkout></PrivateRoute>
             }
         ]
     },

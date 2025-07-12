@@ -1,14 +1,46 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
+import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
+import Swal from "sweetalert2";
 
 const Login = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
+  const { signIn } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/"; 
+  const [loginError, setLoginError] = useState("");
 
   const onSubmit = (data) => {
-    console.log("Login data:", data);
+    setLoginError("");
+    signIn(data.email, data.password)
+      .then(result => {
+        console.log("Logged in user:", result.user);
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful!',
+          text: 'Welcome back to HostelEase',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate(from, { replace: true }), 2100);
+      })
+      .catch(error => {
+        console.error(error);
+        if (error.code === "auth/user-not-found") {
+          setLoginError("No account found with this email.");
+        } else if (error.code === "auth/wrong-password") {
+          setLoginError("Incorrect password. Please try again.");
+        } else if (error.code === "auth/invalid-email") {
+          setLoginError("Please enter a valid email address.");
+        } else if (error.code === "auth/too-many-requests") {
+          setLoginError("Too many failed attempts. Please try again later.");
+        } else {
+          setLoginError("Something went wrong. Please try again.");
+        }
+      });
   };
 
   return (
@@ -43,6 +75,10 @@ const Login = () => {
           </Link>
         </div>
 
+        {loginError && (
+          <p className="text-red-500 text-center text-sm">{loginError}</p>
+        )}
+
         <button
           type="submit"
           className="w-full border border-[var(--gold-crayola)] bg-[var(--gold-crayola)] text-[var(--smoky-black-1)] py-2 rounded uppercase font-semibold tracking-wide hover:bg-base-100 hover:text-[var(--gold-crayola)] transition cursor-pointer"
@@ -55,10 +91,11 @@ const Login = () => {
           <Link to="/register" className="text-[var(--gold-crayola)] hover:underline">Register</Link>
         </p>
 
-        <div className="flex justify-center items-center gap-2"><span className="separator"></span>OR<span className="separator"></span>
+        <div className="flex justify-center items-center gap-2">
+          <span className="separator"></span>OR<span className="separator"></span>
         </div>
       </form>
-      <SocialLogin></SocialLogin>
+      <SocialLogin />
     </div>
   );
 };
