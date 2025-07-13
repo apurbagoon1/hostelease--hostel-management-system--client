@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
@@ -6,6 +6,7 @@ import SocialLogin from "./SocialLogin";
 import { updateProfile } from "firebase/auth";
 import Swal from "sweetalert2";
 import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
 
 const Register = () => {
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
@@ -15,7 +16,10 @@ const Register = () => {
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || "/";
 
-const onSubmit = (data) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const onSubmit = (data) => {
     createUser(data.email, data.password)
       .then((result) => {
         const loggedUser = result.user;
@@ -71,7 +75,7 @@ const onSubmit = (data) => {
           text: error.message
         });
       });
-};
+  };
 
   return (
     <div>
@@ -131,38 +135,43 @@ const onSubmit = (data) => {
         </div>
 
         {/* Password */}
-        <div>
+        <div className="relative">
           <input
             {...register("password", {
               required: "Password is required",
-              minLength: {
-                value: 6,
-                message: "Password must be at least 6 characters"
-              },
-              pattern: {
-                value: /^(?=.*[A-Z])(?=.*\d).{6,}$/,
-                message: "Must include at least one uppercase letter and one number"
-              }
+              minLength: { value: 6, message: "Password must be at least 6 characters" },
+              pattern: { value: /^(?=.*[A-Z])(?=.*\d).{6,}$/, message: "Must include at least one uppercase letter and one number" }
             })}
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Password"
             className="w-full border border-gray-300 px-4 py-2 rounded focus:border-[var(--gold-crayola)] focus:outline-none"
           />
+          <div
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-[var(--gold-crayola)] transition"
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </div>
           {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
         </div>
 
         {/* Confirm Password */}
-        <div>
+        <div className="relative mt-4">
           <input
             {...register("confirmPassword", {
               required: "Confirm Password is required",
-              validate: value =>
-                value === watch("password") || "Passwords do not match"
+              validate: value => value === watch("password") || "Passwords do not match"
             })}
-            type="password"
+            type={showConfirmPassword ? "text" : "password"}
             placeholder="Confirm Password"
             className="w-full border border-gray-300 px-4 py-2 rounded focus:border-[var(--gold-crayola)] focus:outline-none"
           />
+          <div
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-[var(--gold-crayola)] transition"
+          >
+            {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </div>
           {errors.confirmPassword && <p className="text-red-500 text-sm mt-1">{errors.confirmPassword.message}</p>}
         </div>
 

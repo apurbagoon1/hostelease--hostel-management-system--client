@@ -5,6 +5,7 @@ import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
 import Swal from "sweetalert2";
 import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -13,6 +14,7 @@ const Login = () => {
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || "/";
   const [loginError, setLoginError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = (data) => {
     setLoginError("");
@@ -77,13 +79,19 @@ const Login = () => {
           {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
         </div>
 
-        <div>
+        <div className="relative">
           <input
             {...register("password", { required: "Password is required" })}
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Password"
             className="w-full border border-gray-300 px-4 py-2 rounded focus:border-[var(--gold-crayola)] focus:outline-none"
           />
+          <div
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-[var(--gold-crayola)] transition"
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </div>
           {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
         </div>
 

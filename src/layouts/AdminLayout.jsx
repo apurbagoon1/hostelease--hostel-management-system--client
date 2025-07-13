@@ -12,7 +12,7 @@ const AdminLayout = () => {
     <div className="min-h-screen flex bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
       
       {/* Sidebar */}
-      <div className={`flex flex-col bg-gray-800 w-64 p-6 space-y-6 absolute md:relative z-10 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
+      <div className={`flex flex-col bg-gray-800 w-64 p-5 space-y-6 absolute lg:relative z-10 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}>
         
         {/* Logo */}
         <div className="flex flex-col items-center space-y-2 mb-6">
@@ -64,12 +64,12 @@ const AdminLayout = () => {
       {/* Hamburger for mobile */}
       <button 
         onClick={() => setOpen(!open)} 
-        className="absolute top-4 left-4 md:hidden z-20 p-2 rounded bg-gray-800 text-gray-200 focus:outline-none"
+        className="absolute top-4 left-4 lg:hidden z-20 p-2 rounded bg-gray-800 text-gray-200 focus:outline-none"
       >
         <Menu size={24} />
       </button>
 
-      <div className="flex-1 p-6 md:p-10 transition-all duration-300">
+      <div className="flex-1 p-6 lg:p-10 transition-all duration-300">
         <Outlet />
       </div>
     </div>

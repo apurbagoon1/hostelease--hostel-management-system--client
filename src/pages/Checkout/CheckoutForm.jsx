@@ -62,8 +62,8 @@ const CheckoutForm = ({ pkg, user, clientSecret }) => {
             style: {
               base: {
                 fontSize: '16px',
-                color: '#333',
-                '::placeholder': { color: '#888' }
+                color: 'gray',
+                '::placeholder': { color: 'gray' }
               },
               invalid: { color: '#e5424d' }
             }

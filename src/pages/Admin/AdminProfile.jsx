@@ -31,8 +31,7 @@ const AdminProfile = () => {
         />
       </div>
 
-      {/* Info blocks side by side on md+ */}
-      <div className="flex flex-col md:flex-row md:items-center md:gap-10 flex-1 text-center md:text-left">
+      <div className="flex flex-col md:flex-row md:items-center md:gap-12 flex-1 text-center md:text-left">
 
         {/* Name */}
         <div>
@@ -41,9 +40,9 @@ const AdminProfile = () => {
         </div>
 
         {/* Meals count */}
-        <div className="md:border-l md:border-gray-500 md:pl-6 mt-4 md:mt-0">
+        <div className="md:border-l md:border-gray-500 md:pl-12 mt-4 md:mt-0">
           <h3 className="text-xl font-semibold mb-1">Meals Managed</h3>
-          <p className="text-3xl font-extrabold text-[var(--gold-crayola)]">{mealsCount}</p>
+          <p className="text-3xl font-extrabold text-center text-[var(--gold-crayola)]">{mealsCount}</p>
         </div>
       </div>
 
