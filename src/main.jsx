@@ -4,13 +4,13 @@ import { RouterProvider } from "react-router";
 import './index.css'
 import { router } from './router/router';
 import AuthProvider from './contexts/AuthProvider';
+import AosInit from './pages/shared/AosInit';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-  
+  <StrictMode>  
       <AuthProvider>
+        <AosInit></AosInit>
         <RouterProvider router={router} />
-      </AuthProvider>
-   
+      </AuthProvider>   
   </StrictMode>,
 )

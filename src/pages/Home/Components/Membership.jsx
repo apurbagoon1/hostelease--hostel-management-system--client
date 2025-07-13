@@ -32,7 +32,7 @@ const Membership = () => {
   return (
     <section className="py-16">
       <div className="container max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center mb-12 tracking-wide">
+        <h2 className="text-4xl font-bold text-center mb-12 tracking-wide text-[#d5b277]">
           Upgrade Your Membership
         </h2>
 
@@ -41,7 +41,7 @@ const Membership = () => {
             <div
               key={pkg.name}
               onClick={() => navigate(`/checkout/${pkg.name.toLowerCase()}`)}
-              className={`border-2 bg-base-100 ${pkg.color} rounded-2xl p-8 flex flex-col items-center cursor-pointer hover:scale-105 transition-transform hover:shadow-[0_0_30px_-5px_var(--gold-crayola)]`}
+              className={`border-2 bg-base-100 ${pkg.color} rounded-2xl p-8 flex flex-col items-center cursor-pointer hover:scale-[1.03] transition-transform hover:shadow-[0_0_30px_-5px_var(--gold-crayola)]`}
             >
               {pkg.icon}
               <h3 className="text-2xl font-semibold mb-2">{pkg.name} Package</h3>

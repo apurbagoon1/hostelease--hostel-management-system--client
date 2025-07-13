@@ -3,7 +3,7 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebookF, FaTwitter, FaInsta
 
 const Footer = () => {
     return (
-        <footer className="bg-[var(--smoky-black-1)] text-[var(--quick-silver)] pt-16 pb-8 px-6">
+        <footer className=" pt-16 pb-8 px-6">
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
 
                 {/* About */}

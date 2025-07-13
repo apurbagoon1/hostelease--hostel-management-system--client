@@ -20,7 +20,7 @@ const MealCategory = () => {
   return (
     <div className="py-16 max-w-7xl mx-auto px-4">
       <h2 className="text-4xl font-bold text-center mb-10"
-        style={{ color: "#e4c590" }}>
+        style={{ color: "#d5b277" }}>
         Meals by Category
       </h2>
 
@@ -30,7 +30,7 @@ const MealCategory = () => {
             <Tab
               key={cat}
               className="cursor-pointer py-2 px-5 rounded-full border transition duration-300
-                       border-gray-600 hover:bg-[#e4c590]/40 hover:text-[#e4c590]
+                       border-gray-500/50 hover:bg-[#e4c590]/40 
                         react-tabs__tab--selected:bg-[#e4c590] react-tabs__tab--selected:text-black"
               selectedClassName="bg-[#e4c590]/60 font-semibold"
             >
@@ -43,7 +43,7 @@ const MealCategory = () => {
           <TabPanel key={cat}>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
               {meals.map(meal => (
-                <div key={meal._id} className="group bg-base-100 rounded-lg overflow-hidden shadow-lg hover:shadow-[#e4c590]/50 transition">
+                <div key={meal._id} className="group bg-base-100 rounded-lg overflow-hidden shadow-lg hover:shadow-[#e4c590]/40 transition">
                   <div className="overflow-hidden">
                     <img
                       src={meal.image}
@@ -52,7 +52,7 @@ const MealCategory = () => {
                     />
                   </div>
                   <div className="p-5">
-                    <h3 className="text-xl font-bold mb-2 text-white group-hover:text-[#e4c590]">{meal.title}</h3>
+                    <h3 className="text-xl font-bold mb-2 group-hover:text-[#d5b277]">{meal.title}</h3>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-yellow-400">⭐ {meal.rating?.toFixed(1) || 0}</span>
                       <span className="font-semibold text-lg" style={{ color: "#e4c590" }}>
