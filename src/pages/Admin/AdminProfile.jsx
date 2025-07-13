@@ -20,7 +20,7 @@ const AdminProfile = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-8 transition duration-300">
+    <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-8 transition duration-300">
 
       {/* Profile Photo */}
       <div className="flex-shrink-0">

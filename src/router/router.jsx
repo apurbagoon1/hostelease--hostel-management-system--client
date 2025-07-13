@@ -11,6 +11,7 @@ import AdminRoute from "../routes/AdminRoute";
 import AdminLayout from "../layouts/AdminLayout";
 import ManageUsers from "../pages/Admin/ManageUsers";
 import AdminProfile from "../pages/Admin/AdminProfile";
+import AddMeal from "../pages/Admin/AddMeal";
 
 export const router = createBrowserRouter([
     {
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
             {
                 path: "manage-users",
                 Component: ManageUsers,
+            },
+            {
+                path: "add-meal",
+                Component: AddMeal,
             }
         ]
     }
