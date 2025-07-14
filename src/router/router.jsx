@@ -14,6 +14,7 @@ import AdminProfile from "../pages/Admin/AdminProfile";
 import AddMeal from "../pages/Admin/AddMeal";
 import MealDetail from "../pages/Meal/MealDetail";
 import MealsPage from "../pages/Meal/MealsPage";
+import AllMeals from "../pages/Admin/AllMeals";
 
 export const router = createBrowserRouter([
     {
@@ -71,7 +72,12 @@ export const router = createBrowserRouter([
             {
                 path: "add-meal",
                 Component: AddMeal,
-            }
+            },
+            {
+                path: "all-meals",
+                Component: AllMeals,
+            },
+
         ]
     }
 ]);
