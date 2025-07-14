@@ -21,7 +21,7 @@ const Cover = ({ title, highlighted, current }) => {
                     <h1 className="text-3xl md:text-5xl tracking-wide font-extrabold mb-1 md:mb-4">
                         HostelEase
                     </h1>
-                    <span
+                    <h2
                         className="text-2xl md:text-4xl font-bold tracking-wider relative after:block after:w-16 after:h-1 after:mt-1"
                         style={{ color: '#e4c590' }}
                     >
@@ -30,7 +30,7 @@ const Cover = ({ title, highlighted, current }) => {
                             className="block w-16 h-1 mt-1"
                             style={{ backgroundColor: '#e4c590' }}
                         ></span>
-                    </span>
+                    </h2>
                     <div className="mt-6 flex items-center gap-2 md:gap-4 text-sm md:text-base">
                         <Link
                             to="/"

@@ -13,6 +13,7 @@ import ManageUsers from "../pages/Admin/ManageUsers";
 import AdminProfile from "../pages/Admin/AdminProfile";
 import AddMeal from "../pages/Admin/AddMeal";
 import MealDetail from "../pages/Meal/MealDetail";
+import MealsPage from "../pages/Meal/MealsPage";
 
 export const router = createBrowserRouter([
     {
@@ -24,8 +25,12 @@ export const router = createBrowserRouter([
                 Component: Home
             },
             {
+               path: "meals",
+               Component: MealsPage,
+            },
+            {
                 path: "meal/:id",
-                Component: MealDetail
+                Component: MealDetail,
             },
             {
                 path: "checkout/:packageName",

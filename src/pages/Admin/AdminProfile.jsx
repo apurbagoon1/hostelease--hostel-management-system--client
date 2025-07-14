@@ -6,12 +6,20 @@ import { LogOut } from "lucide-react";
 const AdminProfile = () => {
   const { user, logOut } = useAuth();
   const [mealsCount, setMealsCount] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (user?.email) {
+      setLoading(true);
       axios.get(`http://localhost:5000/admin/meals-count?email=${user?.email}`)
-        .then(res => setMealsCount(res.data.count || 0))
-        .catch(() => setMealsCount(0));
+        .then(res => {
+          setMealsCount(res.data.count || 0);
+          setLoading(false);
+        })
+        .catch(() => {
+          setMealsCount(0);
+          setLoading(false);
+        });
     }
   }, [user?.email]);
 
@@ -31,22 +39,27 @@ const AdminProfile = () => {
         />
       </div>
 
+      {/* Profile Info and Meals */}
       <div className="flex flex-col md:flex-row md:items-center md:gap-12 flex-1 text-center md:text-left">
 
-        {/* Name */}
+        {/* Name & Email */}
         <div>
           <h2 className="text-2xl font-bold">{user?.displayName}</h2>
           <p className="text-gray-600 dark:text-gray-300">{user?.email}</p>
         </div>
 
-        {/* Meals count */}
+        {/* Meals Managed Count */}
         <div className="md:border-l md:border-gray-500 md:pl-12 mt-4 md:mt-0">
           <h3 className="text-xl font-semibold mb-1">Meals Managed</h3>
-          <p className="text-3xl font-extrabold text-center text-[var(--gold-crayola)]">{mealsCount}</p>
+          {loading ? (
+            <p className="text-gray-400">Loading...</p>
+          ) : (
+            <p className="text-3xl font-extrabold text-center text-[var(--gold-crayola)]">{mealsCount}</p>
+          )}
         </div>
       </div>
 
-      {/* Logout */}
+      {/* Logout Button */}
       <div className="mt-6 md:mt-0 md:ml-auto">
         <button
           onClick={handleLogout}
