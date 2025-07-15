@@ -17,6 +17,7 @@ import MealsPage from "../pages/Meal/MealsPage";
 import AllMeals from "../pages/Admin/AllMeals";
 import AllReviews from "../pages/Admin/AllReviews";
 import ServeMeals from "../pages/Admin/ServeMeals";
+import UpcomingMeals from "../pages/Admin/UpcomingMeals";
 
 export const router = createBrowserRouter([
     {
@@ -86,6 +87,10 @@ export const router = createBrowserRouter([
             {
                 path: "serve-meals",
                 Component: ServeMeals,
+            },
+            {
+                path: "upcoming-meals",
+                Component: UpcomingMeals,
             }
 
         ]
