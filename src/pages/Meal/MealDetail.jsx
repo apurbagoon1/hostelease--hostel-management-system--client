@@ -159,6 +159,7 @@ const MealDetail = () => {
     const reviewData = {
       mealId: id,
       userName: user.displayName,
+      userEmail: user.email,
       userPhoto: user.photoURL,
       content: newReview,
       date: new Date()

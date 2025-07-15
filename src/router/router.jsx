@@ -22,6 +22,7 @@ import UpcomingMeal from "../pages/Meal/UpcomingMeal";
 import UserLayout from "../layouts/UserLayout"
 import MyProfile from "../pages/User/MyProfile";
 import RequestedMeals from "../pages/User/RequestedMeals";
+import MyReviews from "../pages/User/MyReviews";
 
 export const router = createBrowserRouter([
     {
@@ -114,6 +115,10 @@ export const router = createBrowserRouter([
             {
                 path: "requested-meals",
                 Component: RequestedMeals,
+            },
+            {
+                path: "my-reviews",
+                Component: MyReviews,
             }
         ]
     }
