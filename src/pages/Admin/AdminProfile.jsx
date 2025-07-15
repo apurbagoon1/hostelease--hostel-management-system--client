@@ -1,27 +1,22 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import useAuth from "../../hooks/useAuth";
-import axios from "axios";
 import { LogOut } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import Loading from "../shared/Loading";
+
+const fetchMealsCount = async (email) => {
+  const res = await axios.get(`http://localhost:5000/admin/meals-count?email=${email}`);
+  return res.data.count;
+};
 
 const AdminProfile = () => {
   const { user, logOut } = useAuth();
-  const [mealsCount, setMealsCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user?.email) {
-      setLoading(true);
-      axios.get(`http://localhost:5000/admin/meals-count?email=${user?.email}`)
-        .then(res => {
-          setMealsCount(res.data.count || 0);
-          setLoading(false);
-        })
-        .catch(() => {
-          setMealsCount(0);
-          setLoading(false);
-        });
-    }
-  }, [user?.email]);
+  const { data: mealsCount = 0, isLoading } = useQuery({
+    queryKey: ["mealsCount", user?.email],
+    queryFn: () => fetchMealsCount(user?.email),
+    enabled: !!user?.email
+  });
 
   const handleLogout = () => {
     logOut().catch((err) => console.error(err));
@@ -29,8 +24,6 @@ const AdminProfile = () => {
 
   return (
     <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-8 transition duration-300">
-
-      {/* Profile Photo */}
       <div className="flex-shrink-0">
         <img 
           src={user?.photoURL} 
@@ -39,27 +32,21 @@ const AdminProfile = () => {
         />
       </div>
 
-      {/* Profile Info and Meals */}
       <div className="flex flex-col md:flex-row md:items-center md:gap-12 flex-1 text-center md:text-left">
-
-        {/* Name & Email */}
         <div>
           <h2 className="text-2xl font-bold">{user?.displayName}</h2>
           <p className="text-gray-600 dark:text-gray-300">{user?.email}</p>
         </div>
-
-        {/* Meals Managed Count */}
         <div className="md:border-l md:border-gray-500 md:pl-12 mt-4 md:mt-0">
           <h3 className="text-xl font-semibold mb-1">Meals Managed</h3>
-          {loading ? (
-            <p className="text-gray-400">Loading...</p>
+          {isLoading ? (
+            <Loading></Loading>
           ) : (
             <p className="text-3xl font-extrabold text-center text-[var(--gold-crayola)]">{mealsCount}</p>
           )}
         </div>
       </div>
 
-      {/* Logout Button */}
       <div className="mt-6 md:mt-0 md:ml-auto">
         <button
           onClick={handleLogout}

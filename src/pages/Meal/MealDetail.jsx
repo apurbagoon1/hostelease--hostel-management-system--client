@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router";
 import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
 import { FaHeart, FaRegHeart, FaCalendarAlt, FaUser, FaStar, FaRegStar } from "react-icons/fa";
 import Loading from "../shared/Loading";
 import Cover from "../shared/Cover";
@@ -11,47 +12,47 @@ const MealDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [meal, setMeal] = useState(null);
+  const location = useLocation();
+
   const [liked, setLiked] = useState(false);
-  const [userData, setUserData] = useState(null);
-  const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState("");
   const [userRating, setUserRating] = useState(0);
 
-  const location = useLocation();
-
-  useEffect(() => {
-    axios.get(`http://localhost:5000/meals/${id}`)
-      .then(res => {
-        setMeal(res.data);
-
-        // Check if user already liked
-        if (user && res.data.likedBy?.includes(user.email)) {
-          setLiked(true);
-        }
-      })
-      .catch(err => console.error(err));
-  }, [id, user]);
-
-  useEffect(() => {
-    if (user?.email) {
-      axios.get(`http://localhost:5000/users/${user.email}`)
-        .then(res => setUserData(res.data))
-        .catch(err => console.error("User fetch error:", err));
+  const { data: meal, isLoading: mealLoading, refetch: refetchMeal } = useQuery({
+    queryKey: ['meal', id],
+    queryFn: async () => {
+      const res = await axios.get(`http://localhost:5000/meals/${id}`);
+      return res.data;
+    },
+    onSuccess: (data) => {
+      if (user && data?.likedBy?.includes(user.email)) {
+        setLiked(true);
+      }
     }
-  }, [user]);
+  });
 
-  useEffect(() => {
-    axios.get(`http://localhost:5000/reviews/${id}`)
-      .then(res => setReviews(res.data))
-      .catch(err => console.error("Reviews fetch error:", err));
-  }, [id]);
+  const { data: reviews = [], isLoading: reviewsLoading, refetch: refetchReviews } = useQuery({
+    queryKey: ['reviews', id],
+    queryFn: async () => {
+      const res = await axios.get(`http://localhost:5000/reviews/${id}`);
+      return res.data;
+    }
+  });
 
-  if (!meal) return <Loading />;
+  const { data: userData } = useQuery({
+    queryKey: ['userData', user?.email],
+    enabled: !!user?.email,
+    queryFn: async () => {
+      const res = await axios.get(`http://localhost:5000/users/${user.email}`);
+      return res.data;
+    }
+  });
+
+  if (mealLoading || reviewsLoading) return <Loading />;
 
   const handleLike = () => {
     if (!user) {
-      Swal.fire({
+      return Swal.fire({
         icon: "info",
         title: "Login Required",
         text: "Please log in to like this meal.",
@@ -61,18 +62,13 @@ const MealDetail = () => {
           navigate("/login", { state: { from: location } });
         }
       });
-      return;
     }
 
     if (liked) return;
 
     axios.patch(`http://localhost:5000/meals/like/${id}`, { email: user.email })
       .then(() => {
-        setMeal(prev => ({
-          ...prev,
-          likes: prev.likes + 1,
-          likedBy: [...(prev.likedBy || []), user.email]
-        }));
+        refetchMeal();
         setLiked(true);
       })
       .catch(err => console.error(err));
@@ -80,7 +76,7 @@ const MealDetail = () => {
 
   const handleRequestMeal = () => {
     if (!user) {
-      Swal.fire({
+      return Swal.fire({
         icon: "info",
         title: "Login Required",
         text: "Please log in to request this meal.",
@@ -90,19 +86,17 @@ const MealDetail = () => {
           navigate("/login", { state: { from: location } });
         }
       });
-      return;
     }
 
     const allowedBadges = ["Silver", "Gold", "Platinum"];
 
     if (!allowedBadges.includes(userData?.badge)) {
-      Swal.fire({
+      return Swal.fire({
         icon: "warning",
         title: "Access Denied",
         text: "You need a package subscription to request this meal.",
         confirmButtonColor: "#e4c590"
       });
-      return;
     }
 
     const requestData = {
@@ -129,7 +123,7 @@ const MealDetail = () => {
         }
       })
       .catch(err => {
-        console.log(err);
+        console.error(err);
         Swal.fire({
           icon: "error",
           title: "Failed",
@@ -141,7 +135,7 @@ const MealDetail = () => {
 
   const handleSubmitReview = () => {
     if (!user) {
-      Swal.fire({
+      return Swal.fire({
         icon: "info",
         title: "Login Required",
         text: "Please log in to post a review.",
@@ -151,17 +145,15 @@ const MealDetail = () => {
           navigate("/login", { state: { from: location } });
         }
       });
-      return;
     }
 
     if (!newReview.trim()) {
-      Swal.fire({
+      return Swal.fire({
         icon: "warning",
         title: "Empty Review",
         text: "Please write something before submitting.",
         confirmButtonColor: "#e4c590"
       });
-      return;
     }
 
     const reviewData = {
@@ -172,10 +164,11 @@ const MealDetail = () => {
       date: new Date()
     };
 
-    axios.post("http://localhost:5000/reviews", reviewData)
+    axios.post(`http://localhost:5000/reviews`, reviewData)
       .then(() => {
-        setReviews(prev => [reviewData, ...prev]);
         setNewReview("");
+        refetchReviews();
+        refetchMeal();
         Swal.fire({
           icon: "success",
           title: "Review Added",
@@ -187,7 +180,7 @@ const MealDetail = () => {
 
   const handleSubmitRating = () => {
     if (!user) {
-      Swal.fire({
+      return Swal.fire({
         icon: "info",
         title: "Login Required",
         text: "Please log in to rate this meal.",
@@ -197,17 +190,15 @@ const MealDetail = () => {
           navigate("/login", { state: { from: location } });
         }
       });
-      return;
     }
 
     if (userRating <= 0 || userRating > 5) {
-      Swal.fire({
+      return Swal.fire({
         icon: "warning",
         title: "Invalid Rating",
         text: "Please select a rating between 1 and 5.",
         confirmButtonColor: "#e4c590"
       });
-      return;
     }
 
     axios.patch(`http://localhost:5000/meals/rate/${id}`, {
@@ -215,11 +206,7 @@ const MealDetail = () => {
       userEmail: user.email
     })
       .then(() => {
-        setMeal(prev => ({
-          ...prev,
-          rating: ((prev.rating * prev.reviews_count + userRating) / (prev.reviews_count + 1)),
-          reviews_count: prev.reviews_count + 1
-        }));
+        refetchMeal();
         Swal.fire({
           icon: "success",
           title: "Thank you for rating!",
@@ -228,7 +215,6 @@ const MealDetail = () => {
       })
       .catch(err => console.error("Rating error:", err));
   };
-
 
   return (
     <>
@@ -301,7 +287,7 @@ const MealDetail = () => {
 
         <div className="mt-16 border-t border-gray-500/50 pt-10">
           <h3 className="text-2xl font-bold mb-6 text-[#d5b277]">
-            Reviews ({reviews.length})
+            Reviews ({meal.reviews_count})
           </h3>
 
           <div className="space-y-6 mb-8">

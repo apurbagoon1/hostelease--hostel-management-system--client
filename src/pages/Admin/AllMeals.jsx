@@ -1,27 +1,27 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Eye, Edit, Trash2, X } from "lucide-react";
+import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
-import Swal from "sweetalert2";
+
+const fetchMeals = async () => {
+  const res = await axios.get("http://localhost:5000/meals");
+  return res.data;
+};
 
 const AllMeals = () => {
   const { user } = useAuth();
-  const [meals, setMeals] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [selectedMeal, setSelectedMeal] = useState(null);
   const [selectedEditMeal, setSelectedEditMeal] = useState(null);
+  const [sortOption, setSortOption] = useState("");
 
-  useEffect(() => {
-    if (user?.email) {
-      axios.get(`http://localhost:5000/meals`)
-        .then(res => {
-          setMeals(res.data || []);
-          setLoading(false);
-        })
-        .catch(() => setLoading(false));
-    }
-  }, [user?.email]);
+  const { data: meals = [], isLoading, refetch } = useQuery({
+    queryKey: ["allMeals", { sort: sortOption }],
+    queryFn: fetchMeals,
+    enabled: !!user?.email
+  });
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
@@ -49,10 +49,8 @@ const AllMeals = () => {
       }
 
       await axios.patch(`http://localhost:5000/meals/${selectedEditMeal._id}`, updatedMeal);
-      setMeals(prev => prev.map(m =>
-        m._id === selectedEditMeal._id ? { ...m, ...updatedMeal } : m
-      ));
       setSelectedEditMeal(null);
+      refetch();
     } catch (err) {
       console.error("Update failed:", err);
       alert("Failed to update meal. Try again.");
@@ -74,8 +72,7 @@ const AllMeals = () => {
 
     try {
       await axios.delete(`http://localhost:5000/meals/${id}`);
-      setMeals(prev => prev.filter(meal => meal._id !== id));
-
+      refetch();
       Swal.fire({
         icon: "success",
         title: "Deleted!",
@@ -99,13 +96,27 @@ const AllMeals = () => {
         All Meals
       </h2>
 
-      {loading ? (
+      <div className="mb-6 flex justify-end">
+        <select
+          onChange={(e) => setSortOption(e.target.value)}
+          value={sortOption}
+          className="border p-2 pr-5 rounded bg-gray-800 text-white"
+        >
+          <option value="">Sort by</option>
+          <option value="likes">Most Likes</option>
+          <option value="reviews">Most Reviews</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      {isLoading ? (
         <Loading />
       ) : meals.length === 0 ? (
         <p className="text-center text-gray-400">No meals found.</p>
       ) : (
         <div className="overflow-x-auto rounded-md">
-          <table className="min-w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
+          <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
             <thead>
               <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
                 <th className="py-3 px-4">Title</th>
@@ -118,7 +129,7 @@ const AllMeals = () => {
             </thead>
             <tbody>
               {meals.map(meal => (
-                <tr key={meal._id} className="border-b hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <tr key={meal._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                   <td className="py-3 px-4">{meal.title}</td>
                   <td className="py-3 px-4">{meal.likes || 0}</td>
                   <td className="py-3 px-4">{meal.reviews_count || 0}</td>

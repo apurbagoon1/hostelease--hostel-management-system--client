@@ -6,11 +6,17 @@ import { router } from './router/router';
 import AuthProvider from './contexts/AuthProvider';
 import AosInit from './pages/shared/AosInit';
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
+
 createRoot(document.getElementById('root')).render(
-  <StrictMode>  
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <AosInit></AosInit>
+        <AosInit />
         <RouterProvider router={router} />
-      </AuthProvider>   
-  </StrictMode>,
+      </AuthProvider>
+    </QueryClientProvider>
+  </StrictMode>
 )
