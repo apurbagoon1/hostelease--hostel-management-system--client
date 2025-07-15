@@ -81,8 +81,8 @@ const UpcomingMeals = () => {
     return (
         <>
             <Cover
-                title="Our Special Meals"
-                highlighted="Explore Delicious Meals"
+                title="Upcoming Meals"
+                highlighted="Get Ready for Surprises"
                 current="Upcoming Meals"
             />
 

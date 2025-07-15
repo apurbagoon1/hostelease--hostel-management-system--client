@@ -19,6 +19,8 @@ import AllReviews from "../pages/Admin/AllReviews";
 import ServeMeals from "../pages/Admin/ServeMeals";
 import UpcomingMeals from "../pages/Admin/UpcomingMeals";
 import UpcomingMeal from "../pages/Meal/UpcomingMeal";
+import UserLayout from "../layouts/UserLayout"
+import MyProfile from "../pages/User/MyProfile";
 
 export const router = createBrowserRouter([
     {
@@ -98,6 +100,16 @@ export const router = createBrowserRouter([
                 Component: UpcomingMeals,
             }
 
+        ]
+    },
+    {
+        path: "/dashboard",
+        element: <PrivateRoute><UserLayout></UserLayout></PrivateRoute>,
+        children: [
+            {
+                index: true,
+                Component: MyProfile,
+            }
         ]
     }
 ]);
