@@ -6,6 +6,7 @@ import Loading from "../shared/Loading";
 import { Trash2 } from "lucide-react";
 import Swal from "sweetalert2";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const RequestedMeals = () => {
   const { user } = useAuth();
@@ -16,7 +17,7 @@ const RequestedMeals = () => {
     queryKey: ["requestedMeals", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/meal-requests`);
+      const res = await axiosSecure.get(`https://hostelease-server.vercel.app/meal-requests`);
       return res.data.filter(req => req.userEmail === user?.email);
     }
   });
@@ -26,7 +27,7 @@ const RequestedMeals = () => {
     queries: requests.map(req => ({
       queryKey: ["meal", req.mealId],
       queryFn: async () => {
-        const res = await axios.get(`http://localhost:5000/meals/${req.mealId}`);
+        const res = await axios.get(`https://hostelease-server.vercel.app/meals/${req.mealId}`);
         return res.data;
       },
       enabled: !!req.mealId
@@ -35,7 +36,7 @@ const RequestedMeals = () => {
 
   const cancelRequest = useMutation({
     mutationFn: async (id) => {
-      await axios.delete(`http://localhost:5000/meal-requests/${id}`);
+      await axiosSecure.delete(`https://hostelease-server.vercel.app/meal-requests/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["requestedMeals"]);
@@ -82,7 +83,7 @@ const RequestedMeals = () => {
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold
                   ${req.status === "pending" ? "bg-yellow-300 text-black"
                     : req.status === "delivered" ? "bg-green-400 text-black"
-                    : "bg-gray-300 text-black"}`}>
+                      : "bg-gray-300 text-black"}`}>
                   {req.status}
                 </span>
               </td>

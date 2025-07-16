@@ -5,6 +5,7 @@ import useAuth from "../../hooks/useAuth";
 import SocialLogin from "./SocialLogin";
 import Swal from "sweetalert2";
 import axios from "axios";
+import axiosSecure from "../../utils/axiosSecure"; // ✅ interceptor
 import { Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
@@ -20,31 +21,35 @@ const Login = () => {
     setLoginError("");
     signIn(data.email, data.password)
       .then(result => {
-        console.log("Logged in user:", result.user);
-        Swal.fire({
-          icon: 'success',
-          title: 'Login Successful!',
-          text: 'Welcome back to HostelEase',
-          timer: 1500,
-          showConfirmButton: false
-        });
+        const email = result.user.email;
 
-        // check if admin
-        axios.get(`http://localhost:5000/users/${data.email}`)
-          .then(res => {
-            const isAdmin = res.data?.role === "admin";
-            setTimeout(() => {
-              if (isAdmin) {
-                navigate("/admin", { replace: true });
-              } else {
-                navigate(from, { replace: true });
-              }
-            }, 1600);
-          })
-          .catch(err => {
-            console.error("Error fetching user role:", err);
-            // fallback
-            setTimeout(() => navigate(from, { replace: true }), 1600);
+        return axios.post("https://hostelease-server.vercel.app/jwt", { email }, { withCredentials: true })
+          .then(() => {
+            console.log("JWT cookie set");
+
+            Swal.fire({
+              icon: 'success',
+              title: 'Login Successful!',
+              text: 'Welcome back to HostelEase',
+              timer: 1500,
+              showConfirmButton: false
+            });
+
+            axiosSecure.get(`/users/${email}`)
+              .then(res => {
+                const isAdmin = res.data?.role === "admin";
+                setTimeout(() => {
+                  if (isAdmin) {
+                    navigate("/admin", { replace: true });
+                  } else {
+                    navigate(from, { replace: true });
+                  }
+                }, 1600);
+              })
+              .catch(err => {
+                console.error("Error fetching user role:", err);
+                setTimeout(() => navigate(from, { replace: true }), 1600);
+              });
           });
       })
       .catch(error => {

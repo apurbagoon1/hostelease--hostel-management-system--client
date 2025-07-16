@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Search } from "lucide-react";
 import Swal from "sweetalert2";
 import Loading from "../shared/Loading";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const fetchRequests = async (search) => {
-  const res = await axios.get(`http://localhost:5000/meal-requests?search=${search}`);
+  const res = await axiosSecure.get(`/meal-requests?search=${search}`);
   return res.data;
 };
 
@@ -15,12 +15,10 @@ const ServeMeals = () => {
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  // debounce
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedSearch(searchInput.trim());
-    }, 300); // wait 300ms
-
+    }, 300);
     return () => clearTimeout(handler);
   }, [searchInput]);
 
@@ -31,7 +29,7 @@ const ServeMeals = () => {
 
   const handleServe = async (id) => {
     try {
-      await axios.patch(`http://localhost:5000/meal-requests/${id}/serve`);
+      await axiosSecure.patch(`/meal-requests/${id}/serve`); 
       refetch();
       Swal.fire({
         icon: "success",

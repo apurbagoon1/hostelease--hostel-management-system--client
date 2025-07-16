@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
 import Cover from "../shared/Cover";
+import axiosSecure from "../../utils/axiosSecure";
 
 const UpcomingMeals = () => {
     const { user } = useAuth();
@@ -14,29 +15,26 @@ const UpcomingMeals = () => {
     const queryClient = useQueryClient();
     const [likedMeals, setLikedMeals] = useState({});
 
-    // Fetch user data to check subscription badge
     const { data: userData } = useQuery({
         queryKey: ["userData", user?.email],
         enabled: !!user?.email,
         queryFn: async () => {
-            const res = await axios.get(`http://localhost:5000/users/${user.email}`);
+            const res = await axiosSecure.get(`/users/${user.email}`);
             return res.data;
-        }
+        },
     });
 
-    // Fetch upcoming meals
     const { data: upcomingMeals = [], isLoading } = useQuery({
         queryKey: ["upcoming-meals"],
         queryFn: async () => {
-            const res = await axios.get("http://localhost:5000/upcoming-meals");
+            const res = await axios.get("https://hostelease-server.vercel.app/upcoming-meals");
             return res.data;
         }
     });
 
-    // Like mutation
     const likeMutation = useMutation({
         mutationFn: async (mealId) => {
-            return await axios.patch(`http://localhost:5000/upcoming-meals/like/${mealId}`, {
+            return await axios.patch(`https://hostelease-server.vercel.app/upcoming-meals/like/${mealId}`, {
                 email: user.email
             });
         },
@@ -45,7 +43,6 @@ const UpcomingMeals = () => {
         }
     });
 
-    // Handle like
     const handleLike = (meal) => {
         if (!user) {
             return Swal.fire({

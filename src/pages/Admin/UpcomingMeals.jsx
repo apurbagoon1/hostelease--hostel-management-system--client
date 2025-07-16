@@ -15,14 +15,14 @@ const UpcomingMeals = () => {
   const { data: meals = [], isLoading } = useQuery({
     queryKey: ["upcoming-meals"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:5000/upcoming-meals");
+      const res = await axios.get("https://hostelease-server.vercel.app/upcoming-meals");
       return res.data.sort((a, b) => (b.likes || 0) - (a.likes || 0));
     }
   });
 
   const publishMeal = useMutation({
     mutationFn: async (mealId) => {
-      await axios.patch(`http://localhost:5000/upcoming-meals/publish/${mealId}`);
+      await axios.patch(`https://hostelease-server.vercel.app/upcoming-meals/publish/${mealId}`);
     },
     onSuccess: () => {
       Swal.fire("Published!", "Meal moved to meals collection.", "success");
@@ -61,7 +61,7 @@ const UpcomingMeals = () => {
           likes: 0,
           reviews_count: 0
         };
-        await axios.post("http://localhost:5000/upcoming-meals", mealData);
+        await axios.post("https://hostelease-server.vercel.app/upcoming-meals", mealData);
 
         Swal.fire("Added!", "Upcoming meal added.", "success");
         reset();

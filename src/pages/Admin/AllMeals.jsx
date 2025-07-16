@@ -9,7 +9,7 @@ import PaginatedTable from "../shared/PaginatedTable";
 
 const fetchMeals = async ({ queryKey }) => {
   const [_key, { sort }] = queryKey;
-  const res = await axios.get(`http://localhost:5000/meals`, {
+  const res = await axios.get(`https://hostelease-server.vercel.app/meals`, {
     params: { sort }
   });
   return res.data;
@@ -21,11 +21,11 @@ const AllMeals = () => {
   const [selectedEditMeal, setSelectedEditMeal] = useState(null);
   const [sortOption, setSortOption] = useState("");
 
-const { data: meals = [], isLoading, refetch } = useQuery({
-  queryKey: ["allMeals", { sort: sortOption }],
-  queryFn: fetchMeals,
-  enabled: !!user?.email
-});
+  const { data: meals = [], isLoading, refetch } = useQuery({
+    queryKey: ["allMeals", { sort: sortOption }],
+    queryFn: fetchMeals,
+    enabled: !!user?.email
+  });
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
@@ -52,7 +52,7 @@ const { data: meals = [], isLoading, refetch } = useQuery({
         }
       }
 
-      await axios.patch(`http://localhost:5000/meals/${selectedEditMeal._id}`, updatedMeal);
+      await axios.patch(`https://hostelease-server.vercel.app/meals/${selectedEditMeal._id}`, updatedMeal);
       setSelectedEditMeal(null);
       refetch();
     } catch (err) {
@@ -75,7 +75,7 @@ const { data: meals = [], isLoading, refetch } = useQuery({
     if (!confirmResult.isConfirmed) return;
 
     try {
-      await axios.delete(`http://localhost:5000/meals/${id}`);
+      await axios.delete(`https://hostelease-server.vercel.app/meals/${id}`);
       refetch();
       Swal.fire({
         icon: "success",

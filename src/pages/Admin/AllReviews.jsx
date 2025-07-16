@@ -5,14 +5,15 @@ import Swal from "sweetalert2";
 import { Eye, Trash2, X } from "lucide-react";
 import Loading from "../shared/Loading";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const fetchReviews = async () => {
-  const res = await axios.get("http://localhost:5000/reviews");
+  const res = await axiosSecure.get("/reviews");
   return res.data;
 };
 
 const fetchMealById = async (id) => {
-  const res = await axios.get(`http://localhost:5000/meals/${id}`);
+  const res = await axios.get(`https://hostelease-server.vercel.app/meals/${id}`);
   return res.data;
 };
 
@@ -44,7 +45,7 @@ const AllReviews = () => {
     if (!confirm.isConfirmed) return;
 
     try {
-      await axios.delete(`http://localhost:5000/reviews/${id}`);
+      await axiosSecure.delete(`/reviews/${id}`);
       refetch();
       Swal.fire({
         icon: "success",

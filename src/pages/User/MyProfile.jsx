@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
 import { User, Mail, Star } from "lucide-react";
+import axiosSecure from "../../utils/axiosSecure";
 
 const MyProfile = () => {
   const { user } = useAuth();
@@ -11,8 +12,8 @@ const MyProfile = () => {
     queryKey: ["userData", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await fetch(`http://localhost:5000/users/${user.email}`);
-      return res.json();
+      const res = await axiosSecure.get(`/users/${user.email}`);
+      return res.data;
     }
   });
 
@@ -21,10 +22,10 @@ const MyProfile = () => {
   const badgeColor = userData?.badge === "Gold"
     ? "bg-yellow-400 text-black"
     : userData?.badge === "Silver"
-    ? "bg-gray-400 text-black"
-    : userData?.badge === "Bronze"
-    ? "bg-amber-600 text-white"
-    : "bg-gray-300 text-black";
+      ? "bg-gray-400 text-black"
+      : userData?.badge === "Bronze"
+        ? "bg-amber-600 text-white"
+        : "bg-gray-300 text-black";
 
   return (
     <div className="max-w-2xl mx-auto bg-base-100 p-8 rounded-2xl shadow-lg border border-[#e4c590]/30">
@@ -39,7 +40,7 @@ const MyProfile = () => {
             {userData?.badge || "No Badge"}
           </span>
         </div>
-        
+
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2 text-xl font-bold text-[#d5b277]">
             <User size={20} /> {userData?.name}

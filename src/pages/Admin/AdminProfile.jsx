@@ -6,7 +6,7 @@ import axios from "axios";
 import Loading from "../shared/Loading";
 
 const fetchMealsCount = async (email) => {
-  const res = await axios.get(`http://localhost:5000/admin/meals-count?email=${email}`);
+  const res = await axios.get(`https://hostelease-server.vercel.app/admin/meals-count?email=${email}`);
   return res.data.count;
 };
 
@@ -25,10 +25,10 @@ const AdminProfile = () => {
   return (
     <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-8 transition duration-300">
       <div className="flex-shrink-0">
-        <img 
-          src={user?.photoURL} 
-          alt="Admin" 
-          className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-[var(--gold-crayola)] shadow" 
+        <img
+          src={user?.photoURL}
+          alt="Admin"
+          className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-[var(--gold-crayola)] shadow"
         />
       </div>
 

@@ -37,7 +37,7 @@ const AddMeal = () => {
           reviews_count: 0
         };
 
-        await axios.post("http://localhost:5000/meals", mealData);
+        await axios.post("https://hostelease-server.vercel.app/meals", mealData);
 
         Swal.fire({
           icon: "success",

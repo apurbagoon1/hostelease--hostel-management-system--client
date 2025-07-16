@@ -12,7 +12,8 @@ const MealCategory = () => {
 
   useEffect(() => {
     const category = categories[tabIndex];
-    axios.get(`http://localhost:5000/meals?category=${category}`)
+    const query = category === "All" ? "" : `?categories=${category}`;
+    axios.get(`https://hostelease-server.vercel.app/meals${query}`)
       .then(res => setMeals(res.data))
       .catch(err => console.error(err));
   }, [tabIndex]);

@@ -6,6 +6,7 @@ import SocialLogin from "./SocialLogin";
 import { updateProfile } from "firebase/auth";
 import Swal from "sweetalert2";
 import axios from "axios";
+import axiosSecure from "../../utils/axiosSecure";
 import { Eye, EyeOff } from "lucide-react";
 
 const Register = () => {
@@ -38,29 +39,30 @@ const Register = () => {
           role: "user"
         };
 
-        return fetch('http://localhost:5000/users', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        return fetch("https://hostelease-server.vercel.app/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(newUser)
         });
       })
       .then(res => res.json())
       .then(() => {
-        // NOW fetch the user from DB to check their role
-        return axios.get(`http://localhost:5000/users/${data.email}`)
+        return axios.post("https://hostelease-server.vercel.app/jwt", { email: data.email }, { withCredentials: true });
+      })
+      .then(() => {
+        return axiosSecure.get(`/users/${data.email}`);
       })
       .then(res => {
         Swal.fire({
-          icon: 'success',
-          title: 'Registration Successful!',
-          text: 'Welcome to HostelEase',
+          icon: "success",
+          title: "Registration Successful!",
+          text: "Welcome to HostelEase",
           timer: 2000,
           showConfirmButton: false
         });
 
-        // decide where to navigate based on role
         setTimeout(() => {
-          if (res.data?.role === 'admin') {
+          if (res.data?.role === "admin") {
             navigate("/admin", { replace: true });
           } else {
             navigate(from, { replace: true });
@@ -70,8 +72,8 @@ const Register = () => {
       .catch((error) => {
         console.error("Error:", error);
         Swal.fire({
-          icon: 'error',
-          title: 'Oops...',
+          icon: "error",
+          title: "Oops...",
           text: error.message
         });
       });
@@ -188,9 +190,11 @@ const Register = () => {
           <Link to="/login" className="text-[var(--gold-crayola)] hover:underline">Login</Link>
         </p>
 
-        <div className="flex justify-center items-center gap-2"><span className="separator"></span>OR<span className="separator"></span></div>
+        <div className="flex justify-center items-center gap-2">
+          <span className="separator"></span>OR<span className="separator"></span>
+        </div>
       </form>
-      <SocialLogin></SocialLogin>
+      <SocialLogin />
     </div>
   );
 };

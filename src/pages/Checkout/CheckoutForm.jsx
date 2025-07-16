@@ -1,8 +1,8 @@
 import React from "react";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import Swal from "sweetalert2";
-import axios from "axios";
 import { useNavigate } from "react-router";
+import axiosSecure from "../../utils/axiosSecure";
 
 const CheckoutForm = ({ pkg, user, clientSecret }) => {
   const stripe = useStripe();
@@ -35,22 +35,27 @@ const CheckoutForm = ({ pkg, user, clientSecret }) => {
     }
 
     if (paymentIntent.status === "succeeded") {
-      await axios.post("http://localhost:5000/payments", {
-        userEmail: user.email,
-        package: pkg.name,
-        amount: pkg.price,
-        transactionId: paymentIntent.id
-      });
+      try {
+        await axiosSecure.post("/payments", {
+          userEmail: user.email,
+          package: pkg.name,
+          amount: pkg.price,
+          transactionId: paymentIntent.id
+        });
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Payment Successful!',
-        text: `You are now a ${pkg.name} member.`,
-        timer: 2000,
-        showConfirmButton: false
-      });
+        Swal.fire({
+          icon: 'success',
+          title: 'Payment Successful!',
+          text: `You are now a ${pkg.name} member.`,
+          timer: 2000,
+          showConfirmButton: false
+        });
 
-      setTimeout(() => navigate('/dashboard'), 2100);
+        setTimeout(() => navigate('/dashboard'), 2100);
+      } catch (err) {
+        console.error("Payment save failed:", err);
+        Swal.fire("Error", "Failed to record payment. Please contact support.", "error");
+      }
     }
   };
 

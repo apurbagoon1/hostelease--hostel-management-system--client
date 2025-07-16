@@ -14,7 +14,6 @@ const MealsPage = () => {
   const [categories, setCategories] = useState(["All"]);
   const [priceOrder, setPriceOrder] = useState("");
 
-  // helper to handle unique list of selected categories
   const handleCategoryChange = (e) => {
     const value = e.target.value;
     if (value === "All") {
@@ -40,29 +39,29 @@ const MealsPage = () => {
     setHasMore(true);
   };
 
-  const fetchMeals = async () => {
+  const fetchMeals = async (pageNumber = page) => {
     try {
-      const res = await axios.get(`http://localhost:5000/meals`, {
+      const res = await axios.get(`https://hostelease-server.vercel.app/meals`, {
         params: {
-          page,
+          page: pageNumber,
           limit: 6,
+          skip: (pageNumber - 1) * 6,
           search,
           categories: categories.includes("All") ? "" : categories.join(","),
           sort: priceOrder
         }
       });
 
-      if (res.data.length === 0) {
+      if (!res.data.length) {
         setHasMore(false);
         return;
       }
 
       setMeals(prev => {
-        const combined = [...prev, ...res.data];
+        const combined = pageNumber === 1 ? res.data : [...prev, ...res.data];
         const unique = Array.from(new Map(combined.map(item => [item._id, item])).values());
         return unique;
       });
-      setPage(prev => prev + 1);
     } catch (err) {
       console.error(err);
     }
@@ -72,9 +71,14 @@ const MealsPage = () => {
     setPage(1);
     setMeals([]);
     setHasMore(true);
-    fetchMeals();
-    // eslint-disable-next-line
+    fetchMeals(1);
   }, [search, categories, priceOrder]);
+
+
+  useEffect(() => {
+    fetchMeals();
+  }, [page]);
+
 
   return (
     <div>
@@ -152,7 +156,7 @@ const MealsPage = () => {
         <div className="md:w-3/4">
           <InfiniteScroll
             dataLength={meals.length}
-            next={fetchMeals}
+            next={() => setPage(prev => prev + 1)}
             hasMore={hasMore}
             loader={
               <div className="flex items-center justify-center gap-2 text-gray-400 my-6">

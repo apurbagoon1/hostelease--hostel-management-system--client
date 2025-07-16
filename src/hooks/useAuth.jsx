@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
-import axios from 'axios';
+import axiosSecure from '../utils/axiosSecure';
 
 const useAuth = () => {
     const authData = useContext(AuthContext);
@@ -11,7 +11,7 @@ const useAuth = () => {
     useEffect(() => {
         if (user?.email) {
             setRoleLoading(true);
-            axios.get(`http://localhost:5000/users/${user.email}`)
+            axiosSecure.get(`/users/${user.email}`)
                 .then(res => {
                     setIsAdmin(res.data?.role === 'admin');
                     setRoleLoading(false);

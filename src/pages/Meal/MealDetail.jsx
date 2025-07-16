@@ -7,6 +7,7 @@ import Loading from "../shared/Loading";
 import Cover from "../shared/Cover";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import axiosSecure from "../../utils/axiosSecure";
 
 const MealDetail = () => {
   const { id } = useParams();
@@ -21,7 +22,7 @@ const MealDetail = () => {
   const { data: meal, isLoading: mealLoading, refetch: refetchMeal } = useQuery({
     queryKey: ['meal', id],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/meals/${id}`);
+      const res = await axios.get(`https://hostelease-server.vercel.app/meals/${id}`);
       return res.data;
     },
     onSuccess: (data) => {
@@ -34,7 +35,7 @@ const MealDetail = () => {
   const { data: reviews = [], isLoading: reviewsLoading, refetch: refetchReviews } = useQuery({
     queryKey: ['reviews', id],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/reviews/${id}`);
+      const res = await axiosSecure.get(`https://hostelease-server.vercel.app/reviews/${id}`);
       return res.data;
     }
   });
@@ -43,7 +44,7 @@ const MealDetail = () => {
     queryKey: ['userData', user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/users/${user.email}`);
+      const res = await axiosSecure.get(`/users/${user.email}`);
       return res.data;
     }
   });
@@ -66,7 +67,7 @@ const MealDetail = () => {
 
     if (liked) return;
 
-    axios.patch(`http://localhost:5000/meals/like/${id}`, { email: user.email })
+    axios.patch(`https://hostelease-server.vercel.app/meals/like/${id}`, { email: user.email })
       .then(() => {
         refetchMeal();
         setLiked(true);
@@ -109,7 +110,7 @@ const MealDetail = () => {
       requestedAt: new Date()
     };
 
-    axios.post("http://localhost:5000/meal-requests", requestData)
+    axiosSecure.post("/meal-requests", requestData)
       .then(res => {
         if (res.data.insertedId) {
           Swal.fire({
@@ -165,7 +166,7 @@ const MealDetail = () => {
       date: new Date()
     };
 
-    axios.post(`http://localhost:5000/reviews`, reviewData)
+    axiosSecure.post(`/reviews`, reviewData)
       .then(() => {
         setNewReview("");
         refetchReviews();
@@ -202,7 +203,7 @@ const MealDetail = () => {
       });
     }
 
-    axios.patch(`http://localhost:5000/meals/rate/${id}`, {
+    axios.patch(`https://hostelease-server.vercel.app/meals/rate/${id}`, {
       rating: userRating,
       userEmail: user.email
     })

@@ -6,6 +6,7 @@ import { Trash2, Eye, Edit, X } from "lucide-react";
 import Swal from "sweetalert2";
 import Loading from "../shared/Loading";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const MyReviews = () => {
   const { user } = useAuth();
@@ -20,7 +21,7 @@ const MyReviews = () => {
     queryKey: ["myReviews", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axios.get("http://localhost:5000/reviews");
+      const res = await axiosSecure.get("https://hostelease-server.vercel.app/reviews");
       return res.data.filter(r => r.userEmail === user?.email);
     }
   });
@@ -30,7 +31,7 @@ const MyReviews = () => {
     queries: reviews.map(review => ({
       queryKey: ["meal", review.mealId],
       queryFn: async () => {
-        const res = await axios.get(`http://localhost:5000/meals/${review.mealId}`);
+        const res = await axios.get(`https://hostelease-server.vercel.app/meals/${review.mealId}`);
         return res.data;
       },
       enabled: !!review.mealId
@@ -39,7 +40,7 @@ const MyReviews = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      await axios.delete(`http://localhost:5000/reviews/${id}`);
+      await axiosSecure.delete(`https://hostelease-server.vercel.app/reviews/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["myReviews"]);
@@ -49,7 +50,7 @@ const MyReviews = () => {
 
   const editMutation = useMutation({
     mutationFn: async ({ id, content }) => {
-      await axios.patch(`http://localhost:5000/reviews/${id}`, { content });
+      await axiosSecure.patch(`https://hostelease-server.vercel.app/reviews/${id}`, { content });
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["myReviews"]);
@@ -180,7 +181,7 @@ const MealModal = ({ mealId, onClose }) => {
     queryKey: ["meal", mealId],
     enabled: !!mealId,
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/meals/${mealId}`);
+      const res = await axios.get(`https://hostelease-server.vercel.app/meals/${mealId}`);
       return res.data;
     }
   });

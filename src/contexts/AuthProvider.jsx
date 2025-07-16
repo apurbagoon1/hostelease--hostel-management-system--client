@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { auth } from '../firebase/firebase.init';
+import axios from 'axios';
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -26,8 +27,12 @@ const AuthProvider = ({ children }) => {
 
     const logOut = () => {
         setLoading(true);
+        axios.post('https://hostelease-server.vercel.app/logout')
+            .catch(err => {
+                console.error("Error clearing cookie on logout:", err);
+            });
         return signOut(auth);
-    }
+    };
 
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, currentUser => {

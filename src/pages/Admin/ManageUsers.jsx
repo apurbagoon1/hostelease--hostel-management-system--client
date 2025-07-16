@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import axios from "axios";
 import Swal from "sweetalert2";
 import { useQuery } from "@tanstack/react-query";
 import Loading from "../shared/Loading";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const fetchUsers = async (searchTerm) => {
-  const res = await axios.get(`http://localhost:5000/users?search=${searchTerm}`);
+  const res = await axiosSecure.get(`/users?search=${searchTerm}`);
   return res.data;
 };
 
@@ -30,7 +30,7 @@ const ManageUsers = () => {
       confirmButtonText: "Yes, promote!"
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.patch(`http://localhost:5000/users/admin/${id}`)
+        axiosSecure.patch(`/users/admin/${id}`) 
           .then(() => {
             Swal.fire({
               icon: 'success',
@@ -39,7 +39,7 @@ const ManageUsers = () => {
               timer: 2000,
               showConfirmButton: false
             });
-            refetch(); // re-fetch after update
+            refetch(); 
           })
           .catch(() => {
             Swal.fire({
@@ -80,7 +80,6 @@ const ManageUsers = () => {
         <Loading></Loading>
       ) : (
         <>
-          {/* Desktop Table */}
           {/* Desktop Table with Pagination */}
           <div className="hidden md:block">
             <PaginatedTable

@@ -2,11 +2,11 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import axios from "axios";
 import useAuth from "../../hooks/useAuth";
 import CheckoutForm from "./CheckoutForm";
 import { FaMedal, FaCrown, FaGem } from "react-icons/fa";
 import Cover from "../shared/Cover";
+import axiosSecure from "../../utils/axiosSecure";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
@@ -45,10 +45,13 @@ const Checkout = () => {
 
   useEffect(() => {
     if (pkg) {
-      axios.post("http://localhost:5000/create-payment-intent", {
+      axiosSecure.post("/create-payment-intent", {
         amount: pkg.price
       })
-        .then(res => setClientSecret(res.data.clientSecret));
+        .then(res => setClientSecret(res.data.clientSecret))
+        .catch(err => {
+          console.error("Failed to get clientSecret:", err);
+        });
     }
   }, [pkg]);
 

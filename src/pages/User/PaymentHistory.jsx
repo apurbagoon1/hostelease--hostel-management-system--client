@@ -1,9 +1,9 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
 import PaginatedTable from "../shared/PaginatedTable";
+import axiosSecure from "../../utils/axiosSecure";
 
 const PaymentHistory = () => {
   const { user } = useAuth();
@@ -12,7 +12,7 @@ const PaymentHistory = () => {
     queryKey: ["payments", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axios.get("http://localhost:5000/payments");
+      const res = await axiosSecure.get("https://hostelease-server.vercel.app/payments");
       return res.data.filter(payment => payment.userEmail === user?.email);
     }
   });
