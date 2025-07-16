@@ -5,6 +5,7 @@ import useAuth from "../../hooks/useAuth";
 import { Trash2, Eye, Edit, X } from "lucide-react";
 import Swal from "sweetalert2";
 import Loading from "../shared/Loading";
+import PaginatedTable from "../shared/PaginatedTable";
 
 const MyReviews = () => {
   const { user } = useAuth();
@@ -14,6 +15,7 @@ const MyReviews = () => {
   const [editReview, setEditReview] = useState(null);
   const [editText, setEditText] = useState("");
 
+  // Fetch reviews
   const { data: reviews = [], isLoading: reviewsLoading } = useQuery({
     queryKey: ["myReviews", user?.email],
     enabled: !!user?.email,
@@ -23,6 +25,7 @@ const MyReviews = () => {
     }
   });
 
+  // Fetch corresponding meals for each review
   const mealQueries = useQueries({
     queries: reviews.map(review => ({
       queryKey: ["meal", review.mealId],
@@ -86,73 +89,55 @@ const MyReviews = () => {
   if (reviewsLoading) return <Loading />;
 
   return (
-    <div className="overflow-x-auto mt-4">
+    <div className="mt-4">
       <h2 className="text-2xl font-bold mb-6 text-[#d5b277]">My Reviews</h2>
-      <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-        <thead>
-          <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-            <th className="py-3 px-4">Meal Title</th>
-            <th className="py-3 px-4">Likes</th>
-            <th className="py-3 px-4">Reviews Count</th>
-            <th className="py-3 px-4">Your Review</th>
-            <th className="py-3 px-4">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {reviews.map((review, index) => {
-            const meal = mealQueries[index]?.data;
 
-            return (
-              <tr
-                key={review._id}
-                className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-              >
-                <td className="py-3 px-4">{review.mealTitle}</td>
-                <td className="py-3 px-4">{meal?.likes ?? 0}</td>
-                <td className="py-3 px-4">{meal?.reviews_count ?? 0}</td>
-                <td className="py-3 px-4 max-w-xs truncate" title={review.content}>
-                  {review.content}
-                </td>
-                <td className="py-3 px-4 flex justify-center items-center gap-3">
-                  <button
-                    onClick={() => setSelectedMealId(review.mealId)}
-                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
-                  >
-                    <Eye size={18} />
-                  </button>
-                  <button
-                    onClick={() => handleEdit(review)}
-                    className="p-2 rounded-full hover:bg-yellow-200 dark:hover:bg-yellow-700"
-                  >
-                    <Edit size={18} className="text-yellow-600 dark:text-yellow-300" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(review._id)}
-                    className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
-                  >
-                    <Trash2 size={18} className="text-red-600 dark:text-red-300" />
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-          {reviews.length === 0 && (
-            <tr>
-              <td colSpan="5" className="py-6 opacity-70">
-                You have not written any reviews yet.
+      <PaginatedTable
+        data={reviews}
+        columns={["Meal Title", "Likes", "Reviews Count", "Your Review", "Actions"]}
+        renderRow={(review, index) => {
+          const meal = mealQueries[index]?.data;
+          return (
+            <tr
+              key={review._id}
+              className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+            >
+              <td className="py-3 px-4">{review.mealTitle}</td>
+              <td className="py-3 px-4">{meal?.likes ?? 0}</td>
+              <td className="py-3 px-4">{meal?.reviews_count ?? 0}</td>
+              <td className="py-3 px-4 max-w-xs truncate" title={review.content}>{review.content}</td>
+              <td className="py-3 px-4 flex justify-center items-center gap-3">
+                <button
+                  onClick={() => setSelectedMealId(review.mealId)}
+                  className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
+                >
+                  <Eye size={18} />
+                </button>
+                <button
+                  onClick={() => handleEdit(review)}
+                  className="p-2 rounded-full hover:bg-yellow-200 dark:hover:bg-yellow-700"
+                >
+                  <Edit size={18} className="text-yellow-600 dark:text-yellow-300" />
+                </button>
+                <button
+                  onClick={() => handleDelete(review._id)}
+                  className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
+                >
+                  <Trash2 size={18} className="text-red-600 dark:text-red-300" />
+                </button>
               </td>
             </tr>
-          )}
-        </tbody>
-      </table>
+          );
+        }}
+        emptyMessage="You have not written any reviews yet."
+      />
 
+      {/* VIEW MODAL */}
       {selectedMealId && (
-        <MealModal
-          mealId={selectedMealId}
-          onClose={() => setSelectedMealId(null)}
-        />
+        <MealModal mealId={selectedMealId} onClose={() => setSelectedMealId(null)} />
       )}
 
+      {/* EDIT MODAL */}
       {editReview && (
         <div
           className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 transition"

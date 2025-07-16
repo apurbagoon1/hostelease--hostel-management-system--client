@@ -4,6 +4,8 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
+import PaginatedTable from "../shared/PaginatedTable";
+import Loading from "../shared/Loading";
 
 const UpcomingMeals = () => {
   const queryClient = useQueryClient();
@@ -73,7 +75,7 @@ const UpcomingMeals = () => {
   };
 
   if (isLoading) {
-    return <div className="text-center py-20">Loading upcoming meals...</div>;
+    return <Loading></Loading>;
   }
 
   return (
@@ -101,37 +103,26 @@ const UpcomingMeals = () => {
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-md">
-            <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-              <thead>
-                <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-                  <th className="py-3 px-4">Title</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Likes</th>
-                  <th className="py-3 px-4">Distributor</th>
-                  <th className="py-3 px-4">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {meals.map(meal => (
-                  <tr key={meal._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                    <td className="py-3 px-4">{meal.title}</td>
-                    <td className="py-3 px-4">{meal.category}</td>
-                    <td className="py-3 px-4">{meal.likes || 0}</td>
-                    <td className="py-3 px-4">{meal.distributor_name}</td>
-                    <td className="py-3 px-4">
-                      <button
-                        onClick={() => publishMeal.mutate(meal._id)}
-                        className="py-1 px-3 rounded bg-green-600 hover:bg-green-700 text-white font-semibold"
-                      >
-                        Publish
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <PaginatedTable
+            data={meals}
+            columns={["Title", "Category", "Likes", "Distributor", "Actions"]}
+            renderRow={(meal) => (
+              <tr key={meal._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <td className="py-3 px-4">{meal.title}</td>
+                <td className="py-3 px-4">{meal.category}</td>
+                <td className="py-3 px-4">{meal.likes || 0}</td>
+                <td className="py-3 px-4">{meal.distributor_name}</td>
+                <td className="py-3 px-4">
+                  <button
+                    onClick={() => publishMeal.mutate(meal._id)}
+                    className="py-1 px-3 rounded bg-green-600 hover:bg-green-700 text-white font-semibold"
+                  >
+                    Publish
+                  </button>
+                </td>
+              </tr>
+            )}
+          />
         </>
       )}
 

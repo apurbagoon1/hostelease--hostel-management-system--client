@@ -5,6 +5,7 @@ import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
 import { Trash2 } from "lucide-react";
 import Swal from "sweetalert2";
+import PaginatedTable from "../shared/PaginatedTable";
 
 const RequestedMeals = () => {
   const { user } = useAuth();
@@ -61,57 +62,43 @@ const RequestedMeals = () => {
   if (loadingRequests || mealsQueries.some(q => q.isLoading)) return <Loading />;
 
   return (
-    <div className="overflow-x-auto mt-4">
+    <div className="mt-4">
       <h2 className="text-2xl font-bold mb-6 text-[#d5b277]">My Requested Meals</h2>
-      <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-        <thead>
-          <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-            <th className="py-3 px-4">Meal Title</th>
-            <th className="py-3 px-4">Likes</th>
-            <th className="py-3 px-4">Reviews Count</th>
-            <th className="py-3 px-4">Status</th>
-            <th className="py-3 px-4">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {requests.map((req, index) => {
-            const mealData = mealsQueries[index]?.data;
-            return (
-              <tr
-                key={req._id}
-                className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-              >
-                <td className="py-3 px-4">{req.mealTitle}</td>
-                <td className="py-3 px-4">{mealData?.likes || 0}</td>
-                <td className="py-3 px-4">{mealData?.reviews_count || 0}</td>
-                <td className="py-3 px-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-semibold
-                    ${req.status === "pending" ? "bg-yellow-300 text-black"
-                      : req.status === "delivered" ? "bg-green-400 text-black"
-                      : "bg-gray-300 text-black"}`}>
-                    {req.status}
-                  </span>
-                </td>
-                <td className="py-3 px-4">
-                  <button
-                    onClick={() => handleCancel(req._id)}
-                    className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
-                  >
-                    <Trash2 size={18} className="text-red-600 dark:text-red-300" />
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-          {requests.length === 0 && (
-            <tr>
-              <td colSpan="5" className="py-6 opacity-70">
-                You have no requested meals yet.
+
+      <PaginatedTable
+        data={requests}
+        columns={["Meal Title", "Likes", "Reviews Count", "Status", "Actions"]}
+        renderRow={(req, index) => {
+          const mealData = mealsQueries[index]?.data;
+          return (
+            <tr
+              key={req._id}
+              className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+            >
+              <td className="py-3 px-4">{req.mealTitle}</td>
+              <td className="py-3 px-4">{mealData?.likes || 0}</td>
+              <td className="py-3 px-4">{mealData?.reviews_count || 0}</td>
+              <td className="py-3 px-4">
+                <span className={`px-3 py-1 rounded-full text-xs font-semibold
+                  ${req.status === "pending" ? "bg-yellow-300 text-black"
+                    : req.status === "delivered" ? "bg-green-400 text-black"
+                    : "bg-gray-300 text-black"}`}>
+                  {req.status}
+                </span>
+              </td>
+              <td className="py-3 px-4">
+                <button
+                  onClick={() => handleCancel(req._id)}
+                  className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
+                >
+                  <Trash2 size={18} className="text-red-600 dark:text-red-300" />
+                </button>
               </td>
             </tr>
-          )}
-        </tbody>
-      </table>
+          );
+        }}
+        emptyMessage="You have no requested meals yet."
+      />
     </div>
   );
 };

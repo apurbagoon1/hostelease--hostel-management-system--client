@@ -5,9 +5,13 @@ import { Eye, Edit, Trash2, X } from "lucide-react";
 import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
 import Loading from "../shared/Loading";
+import PaginatedTable from "../shared/PaginatedTable";
 
-const fetchMeals = async () => {
-  const res = await axios.get("http://localhost:5000/meals");
+const fetchMeals = async ({ queryKey }) => {
+  const [_key, { sort }] = queryKey;
+  const res = await axios.get(`http://localhost:5000/meals`, {
+    params: { sort }
+  });
   return res.data;
 };
 
@@ -17,11 +21,11 @@ const AllMeals = () => {
   const [selectedEditMeal, setSelectedEditMeal] = useState(null);
   const [sortOption, setSortOption] = useState("");
 
-  const { data: meals = [], isLoading, refetch } = useQuery({
-    queryKey: ["allMeals", { sort: sortOption }],
-    queryFn: fetchMeals,
-    enabled: !!user?.email
-  });
+const { data: meals = [], isLoading, refetch } = useQuery({
+  queryKey: ["allMeals", { sort: sortOption }],
+  queryFn: fetchMeals,
+  enabled: !!user?.email
+});
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
@@ -105,8 +109,6 @@ const AllMeals = () => {
           <option value="">Sort by</option>
           <option value="likes">Most Likes</option>
           <option value="reviews">Most Reviews</option>
-          <option value="asc">Price: Low to High</option>
-          <option value="desc">Price: High to Low</option>
         </select>
       </div>
 
@@ -115,52 +117,45 @@ const AllMeals = () => {
       ) : meals.length === 0 ? (
         <p className="text-center text-gray-400">No meals found.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md">
-          <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-            <thead>
-              <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-                <th className="py-3 px-4">Title</th>
-                <th className="py-3 px-4">Likes</th>
-                <th className="py-3 px-4">Reviews</th>
-                <th className="py-3 px-4">Rating</th>
-                <th className="py-3 px-4">Distributor</th>
-                <th className="py-3 px-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {meals.map(meal => (
-                <tr key={meal._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                  <td className="py-3 px-4">{meal.title}</td>
-                  <td className="py-3 px-4">{meal.likes || 0}</td>
-                  <td className="py-3 px-4">{meal.reviews_count || 0}</td>
-                  <td className="py-3 px-4">{meal.rating?.toFixed(1) || 0}</td>
-                  <td className="py-3 px-4">{meal.distributor_name}</td>
-                  <td className="py-3 px-4 flex justify-center items-center gap-3">
-                    <button
-                      onClick={() => setSelectedMeal(meal)}
-                      className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
-                    >
-                      <Eye size={18} />
-                    </button>
-                    <button
-                      onClick={() => setSelectedEditMeal(meal)}
-                      className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
-                    >
-                      <Edit size={18} />
-                    </button>
-
-                    <button
-                      onClick={() => handleDelete(meal._id)}
-                      className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
-                    >
-                      <Trash2 size={18} className="text-red-600 dark:text-red-300" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PaginatedTable
+          data={meals}
+          itemsPerPage={10}
+          columns={["Title", "Likes", "Reviews", "Rating", "Distributor", "Actions"]}
+          renderRow={(meal) => (
+            <tr
+              key={meal._id}
+              className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+            >
+              <td className="py-3 px-4">{meal.title}</td>
+              <td className="py-3 px-4">{meal.likes || 0}</td>
+              <td className="py-3 px-4">{meal.reviews_count || 0}</td>
+              <td className="py-3 px-4">{meal.rating?.toFixed(1) || 0}</td>
+              <td className="py-3 px-4">{meal.distributor_name}</td>
+              <td className="py-3 px-4">
+                <div className="flex justify-center items-center gap-3">
+                  <button
+                    onClick={() => setSelectedMeal(meal)}
+                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
+                  >
+                    <Eye size={18} />
+                  </button>
+                  <button
+                    onClick={() => setSelectedEditMeal(meal)}
+                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
+                  >
+                    <Edit size={18} />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(meal._id)}
+                    className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
+                  >
+                    <Trash2 size={18} className="text-red-600 dark:text-red-300" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          )}
+        />
       )}
 
       {selectedMeal && (

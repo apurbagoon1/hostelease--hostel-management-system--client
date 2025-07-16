@@ -23,6 +23,7 @@ import UserLayout from "../layouts/UserLayout"
 import MyProfile from "../pages/User/MyProfile";
 import RequestedMeals from "../pages/User/RequestedMeals";
 import MyReviews from "../pages/User/MyReviews";
+import PaymentHistory from "../pages/User/PaymentHistory";
 
 export const router = createBrowserRouter([
     {
@@ -119,6 +120,10 @@ export const router = createBrowserRouter([
             {
                 path: "my-reviews",
                 Component: MyReviews,
+            },
+            {
+                path: "payment-history",
+                Component: PaymentHistory,
             }
         ]
     }

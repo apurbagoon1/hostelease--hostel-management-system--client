@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Search } from "lucide-react";
 import Swal from "sweetalert2";
 import Loading from "../shared/Loading";
+import PaginatedTable from "../shared/PaginatedTable";
 
 const fetchRequests = async (search) => {
   const res = await axios.get(`http://localhost:5000/meal-requests?search=${search}`);
@@ -67,43 +68,34 @@ const ServeMeals = () => {
       ) : requests.length === 0 ? (
         <p className="text-center text-gray-400">No requests found.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md">
-          <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-            <thead>
-              <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-                <th className="py-3 px-4">Meal</th>
-                <th className="py-3 px-4">User Email</th>
-                <th className="py-3 px-4">User Name</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Actions</th>
+        <div className="overflow-x-auto">
+          <PaginatedTable
+            data={requests}
+            columns={["Meal", "User Email", "User Name", "Status", "Actions"]}
+            renderRow={(req) => (
+              <tr key={req._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <td className="py-3 px-4">{req.mealTitle}</td>
+                <td className="py-3 px-4">{req.userEmail}</td>
+                <td className="py-3 px-4">{req.userName}</td>
+                <td className="py-3 px-4 capitalize">
+                  <span className={`px-3 py-1 rounded-full text-sm font-medium
+            ${req.status === "delivered" ? "bg-green-200 text-green-800" : "bg-yellow-200 text-yellow-800"}`}>
+                    {req.status}
+                  </span>
+                </td>
+                <td className="py-3 px-4">
+                  {req.status !== "delivered" && (
+                    <button
+                      onClick={() => handleServe(req._id)}
+                      className="flex items-center justify-center gap-1 bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded transition"
+                    >
+                      <Check size={16} /> Serve
+                    </button>
+                  )}
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {requests.map((req) => (
-                <tr key={req._id} className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                  <td className="py-3 px-4">{req.mealTitle}</td>
-                  <td className="py-3 px-4">{req.userEmail}</td>
-                  <td className="py-3 px-4">{req.userName}</td>
-                  <td className="py-3 px-4 capitalize">
-                    <span className={`px-3 py-1 rounded-full text-sm font-medium
-                      ${req.status === "delivered" ? "bg-green-200 text-green-800" : "bg-yellow-200 text-yellow-800"}`}>
-                      {req.status}
-                    </span>
-                  </td>
-                  <td className="py-3 px-4">
-                    {req.status !== "delivered" && (
-                      <button
-                        onClick={() => handleServe(req._id)}
-                        className="flex items-center justify-center gap-1 bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded transition"
-                      >
-                        <Check size={16} /> Serve
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            )}
+          />
         </div>
       )}
     </div>

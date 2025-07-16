@@ -4,6 +4,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { Eye, Trash2, X } from "lucide-react";
 import Loading from "../shared/Loading";
+import PaginatedTable from "../shared/PaginatedTable";
 
 const fetchReviews = async () => {
   const res = await axios.get("http://localhost:5000/reviews");
@@ -73,46 +74,37 @@ const AllReviews = () => {
       ) : reviews.length === 0 ? (
         <p className="text-center text-gray-400">No reviews found.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md">
-          <table className="min-w-full border border-gray-500/50 bg-white dark:bg-gray-800 rounded-lg shadow-lg text-center">
-            <thead>
-              <tr className="bg-[var(--gold-crayola)] text-[var(--smoky-black-1)]">
-                <th className="py-3 px-4">Meal Title</th>
-                <th className="py-3 px-4">Likes</th>
-                <th className="py-3 px-4">Reviewer</th>
-                <th className="py-3 px-4">Reviews Count</th>
-                <th className="py-3 px-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {reviews.map(review => (
-                <tr
-                  key={review._id}
-                  className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-                >
-                  <td className="py-3 px-4">{review.mealTitle}</td>
-                  <td className="py-3 px-4">{review.likes || 0}</td>
-                  <td className="py-3 px-4">{review.userName}</td>
-                  <td className="py-3 px-4">{review.reviews_count || 0}</td>
-                  <td className="py-3 px-4 flex justify-center items-center gap-3">
-                    <button
-                      onClick={() => setSelectedMealId(review.mealId)}
-                      className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
-                    >
-                      <Eye size={18} />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteReview(review._id)}
-                      className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
-                    >
-                      <Trash2 size={18} className="text-red-600 dark:text-red-300" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PaginatedTable
+          data={reviews}
+          columns={["Meal Title", "Likes", "Reviewer", "Reviews Count", "Actions"]}
+          renderRow={(review) => (
+            <tr
+              key={review._id}
+              className="border-b border-gray-500/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+            >
+              <td className="py-3 px-4">{review.mealTitle}</td>
+              <td className="py-3 px-4">{review.likes || 0}</td>
+              <td className="py-3 px-4">{review.userName}</td>
+              <td className="py-3 px-4">{review.reviews_count || 0}</td>
+              <td className="py-3 px-4">
+                <div className="flex justify-center items-center gap-3">
+                  <button
+                    onClick={() => setSelectedMealId(review.mealId)}
+                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
+                  >
+                    <Eye size={18} />
+                  </button>
+                  <button
+                    onClick={() => handleDeleteReview(review._id)}
+                    className="p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-700"
+                  >
+                    <Trash2 size={18} className="text-red-600 dark:text-red-300" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          )}
+        />
       )}
 
       {selectedMeal && !mealLoading && (

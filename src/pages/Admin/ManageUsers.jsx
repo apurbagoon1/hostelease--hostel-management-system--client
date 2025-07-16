@@ -3,6 +3,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { useQuery } from "@tanstack/react-query";
 import Loading from "../shared/Loading";
+import PaginatedTable from "../shared/PaginatedTable";
 
 const fetchUsers = async (searchTerm) => {
   const res = await axios.get(`http://localhost:5000/users?search=${searchTerm}`);
@@ -80,50 +81,48 @@ const ManageUsers = () => {
       ) : (
         <>
           {/* Desktop Table */}
+          {/* Desktop Table with Pagination */}
           <div className="hidden md:block">
-            <table className="w-full bg-gray-800 rounded overflow-hidden shadow-lg">
-              <thead>
-                <tr className="bg-gray-700 text-left text-gray-300 uppercase text-sm tracking-wider">
-                  <th className="px-6 py-3">User</th>
-                  <th className="px-6 py-3">Email</th>
-                  <th className="px-6 py-3">Role</th>
-                  <th className="px-6 py-3">Badge</th>
-                  <th className="px-6 py-3">Action</th>
+            <PaginatedTable
+              data={users}
+              columns={["User", "Email", "Role", "Badge", "Action"]}
+              renderRow={(user) => (
+                <tr key={user._id} className="hover:bg-gray-700 transition">
+                  <td className="flex items-center gap-3 px-6 py-4">
+                    <img
+                      src={user.photoURL}
+                      alt="profile"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-[#e4c590]"
+                    />
+                    <span className="font-semibold text-gray-200">{user.name}</span>
+                  </td>
+                  <td className="px-6 py-4 text-gray-300">{user.email}</td>
+                  <td className="px-6 py-4">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-semibold 
+              ${user.role === "admin" ? "bg-[#e4c590] text-black" : "bg-gray-600 text-white"}`}
+                    >
+                      {user.role}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getBadgeColor(user.badge)}`}>
+                      {user.badge}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    {user.role !== "admin" && (
+                      <button
+                        onClick={() => makeAdmin(user._id)}
+                        className="bg-[#e4c590] hover:scale-[1.03] text-black px-4 py-2 rounded font-semibold text-sm transition cursor-pointer"
+                      >
+                        Make Admin
+                      </button>
+                    )}
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {users.map(user => (
-                  <tr key={user._id} className="hover:bg-gray-700 transition">
-                    <td className="flex items-center gap-3 px-6 py-4">
-                      <img src={user.photoURL} alt="profile"
-                        className="w-10 h-10 rounded-full object-cover border-2 border-[#e4c590]" />
-                      <span className="font-semibold text-gray-200">{user.name}</span>
-                    </td>
-                    <td className="px-6 py-4 text-gray-300">{user.email}</td>
-                    <td className="px-6 py-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold 
-                        ${user.role === 'admin' ? 'bg-[#e4c590] text-black' : 'bg-gray-600 text-white'}`}>
-                        {user.role}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getBadgeColor(user.badge)}`}>
-                        {user.badge}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      {user.role !== 'admin' && (
-                        <button
-                          onClick={() => makeAdmin(user._id)}
-                          className="bg-[#e4c590] hover:scale-[1.03] text-black px-4 py-2 rounded font-semibold text-sm transition cursor-pointer">
-                          Make Admin
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              )}
+            />
           </div>
 
           {/* Mobile Cards */}
