@@ -94,7 +94,6 @@ A modern Hostel Management System built with the MERN Stack that helps universit
 - Stripe
 - Framer Motion
 
----
 
 ## 📦 NPM Packages
 
@@ -115,4 +114,3 @@ A modern Hostel Management System built with the MERN Stack that helps universit
 - react-select
 - react-awesome-button
 
----
