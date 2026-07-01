@@ -1,4 +1,4 @@
-# 🏠 HosteLease - Hostel Management System (Client)
+# 🏠 HosteLease - Hostel Management System 
 
 A modern Hostel Management System built with the MERN Stack that helps university hostel students browse meals, request food, purchase premium memberships, leave reviews, and manage their activities through a personalized dashboard.
 
@@ -76,6 +76,18 @@ A modern Hostel Management System built with the MERN Stack that helps universit
 
 ---
 
+## 📌 API Features
+
+- JWT Protected Routes
+- MongoDB Aggregation
+- MongoDB Text Index Search
+- Pagination
+- Sorting
+- Filtering
+- Search
+- Stripe Integration
+- CRUD Operations
+
 ## 🛠 Technologies Used
 
 ### Frontend
@@ -93,6 +105,16 @@ A modern Hostel Management System built with the MERN Stack that helps universit
 - React Hot Toast
 - Stripe
 - Framer Motion
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- JWT
+- Cookie Parser
+- Cors
+- Dotenv
+- Stripe
 
 
 ## 📦 NPM Packages
@@ -113,4 +135,11 @@ A modern Hostel Management System built with the MERN Stack that helps universit
 - react-modal
 - react-select
 - react-awesome-button
+- express
+- mongodb
+- cors
+- dotenv
+- cookie-parser
+- jsonwebtoken
+
 
