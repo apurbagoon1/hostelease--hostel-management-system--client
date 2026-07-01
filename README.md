@@ -1,12 +1,118 @@
-# React + Vite
+# 🏠 HosteLease - Hostel Management System (Client)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Hostel Management System built with the MERN Stack that helps university hostel students browse meals, request food, purchase premium memberships, leave reviews, and manage their activities through a personalized dashboard.
 
-Currently, two official plugins are available:
+## 🌐 Live Website
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 https://hostelease-d8bc6.web.app/
 
-## Expanding the ESLint configuration
+## 🚀 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🔐 Authentication
+- Email & Password Authentication
+- Google Social Login
+- JWT Authentication
+- Protected Routes
+- Role-based Access (Admin/User)
+
+### 🏡 Home Page
+- Responsive Navbar
+- Banner with Search
+- Meal Categories (Breakfast, Lunch, Dinner, All Meals)
+- Featured Meals
+- Membership Packages
+- Additional Sections
+- Footer
+
+### 🍽 Meals
+- View all meals
+- Meal Details Page
+- Like Meals
+- Request Meals
+- Post Reviews
+- Infinite Scroll
+- Search Meals
+- Filter by Category
+- Filter by Price
+
+### 📅 Upcoming Meals
+- View Upcoming Meals
+- Premium Users can Like Upcoming Meals
+- One Like Per User
+
+### 💳 Membership
+- Silver Package
+- Gold Package
+- Platinum Package
+- Stripe Payment Integration
+- Payment Success Toast
+
+### 👤 User Dashboard
+- My Profile
+- Requested Meals
+- My Reviews
+- Payment History
+
+### 🛠 Admin Dashboard
+- Admin Profile
+- Manage Users
+- Add Meal
+- Add Upcoming Meal
+- Manage Meals
+- Manage Reviews
+- Serve Requested Meals
+- Publish Upcoming Meals
+
+### ⭐ Extra Features
+- Responsive Design
+- Dark/Light Theme
+- Image Upload (ImageBB)
+- React Hook Form
+- Toast Notifications
+- Pagination
+- Axios Interceptor
+- MongoDB Text Search
+- Infinite Scrolling
+
+---
+
+## 🛠 Technologies Used
+
+### Frontend
+- React.js
+- React Router
+- Tailwind CSS
+- DaisyUI
+- Firebase Authentication
+- Axios
+- React Hook Form
+- TanStack Query
+- React Infinite Scroll Component
+- React Icons
+- SweetAlert2
+- React Hot Toast
+- Stripe
+- Framer Motion
+
+---
+
+## 📦 NPM Packages
+
+- react-router-dom
+- firebase
+- axios
+- react-hook-form
+- @tanstack/react-query
+- react-hot-toast
+- sweetalert2
+- react-icons
+- react-infinite-scroll-component
+- stripe
+- @stripe/react-stripe-js
+- @stripe/stripe-js
+- framer-motion
+- react-modal
+- react-select
+- react-awesome-button
+
+---
